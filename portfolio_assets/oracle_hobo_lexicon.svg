@@ -1,0 +1,129 @@
+<svg width="680" height="400" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Oracle Hobo Lexicon — eight emotional symbols</title>
+<desc>A 4×2 grid showing all eight Oracle symbols derived from the Hobo sign system. Each symbol corresponds to one emotional classification output by the ONNX acoustic model.</desc>
+<defs>
+  <style>
+    .sym-name { font-family: 'Cinzel', 'Palatino Linotype', serif; font-size: 11px; letter-spacing: 0.08em; fill: #F7F4EF; }
+    .sym-emotion { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; fill: #C9A84C; }
+  </style>
+</defs>
+
+<!-- Background -->
+<rect width="680" height="400" fill="#0A0A0A"/>
+
+<!-- Grid lines -->
+<line x1="170" y1="0" x2="170" y2="400" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+<line x1="340" y1="0" x2="340" y2="400" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+<line x1="510" y1="0" x2="510" y2="400" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+<line x1="0" y1="200" x2="680" y2="200" stroke="rgba(201,168,76,0.18)" stroke-width="0.5"/>
+<!-- Outer border -->
+<rect x="0.25" y="0.25" width="679.5" height="399.5" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+
+<!-- ── ROW 1 ── -->
+
+<!-- CELL 0,0: The Thorns (Anger) -->
+<svg x="5" y="8" width="160" height="130" viewBox="200 325 365 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline stroke-width="2.56" points="264.0,350.1 268.1,349.8 276.2,340.4 297.4,354.0 311.7,353.0 317.3,348.5 328.4,346.0 346.0,347.9 351.1,349.0 357.9,358.1 364.3,345.2 383.8,349.9 399.3,348.3 407.4,345.4 419.8,353.0 434.5,354.3 441.7,347.3 453.5,355.0 467.8,339.1 488.4,352.9 486.8,346.6 505.1,333.1 517.4,342.6 525.3,347.4 540.9,343.8 540.2,348.1 543.9,352.5 539.0,361.3 541.2,369.4 542.1,376.2 542.7,383.4 535.0,385.8 548.6,407.9 538.6,408.9 545.3,415.3 540.6,424.1 543.9,431.5 535.0,439.9 542.7,448.8 554.0,449.5 531.2,456.1 502.2,451.9 489.6,451.0 455.7,452.9 434.1,454.1 400.3,453.7 375.1,451.3 351.5,450.6 333.5,464.1 304.3,450.3 275.4,444.8 257.4,439.5 261.9,428.3 254.0,424.5 250.3,414.3 261.6,403.2 255.4,392.8 256.0,380.7 271.0,372.1 252.1,369.1 254.3,352.4 260.6,342.3"/>
+    <polyline stroke-width="2.56" points="275.3,383.3 295.7,428.0 317.5,378.6 338.8,423.1 363.7,373.6 388.0,423.1 414.9,371.5 436.2,429.3 457.9,378.9 480.7,427.5 502.3,383.7 530.6,426.8"/>
+  </g>
+</svg>
+<text class="sym-name" x="85" y="158" text-anchor="middle">The Thorns</text>
+<text class="sym-emotion" x="85" y="172" text-anchor="middle">Anger</text>
+
+<!-- CELL 1,0: The Sky Eye (Calm) -->
+<svg x="175" y="8" width="160" height="130" viewBox="80 80 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline stroke-width="1.25" points="399.9,400.0 402.3,399.7 403.8,401.8 406.4,403.5 407.1,405.8 407.4,408.2 406.3,410.6 405.0,414.1 403.3,416.5 400.0,418.8 397.6,420.4 394.0,422.2 391.1,423.1 387.2,421.0 383.1,421.4 380.0,420.9 376.9,417.7 372.0,416.0 369.9,412.7 366.7,408.8 363.3,404.3 361.9,398.5 359.3,392.1 360.0,388.5 361.1,379.3 362.8,373.4 365.2,367.2 370.4,359.5 375.7,354.7 381.2,349.7 388.4,346.5 395.4,343.3 403.3,189.3 414.2,341.3 423.3,341.9 433.5,345.7 442.5,349.2 452.8,356.9 462.1,366.5 470.9,381.4 476.0,397.0 477.2,405.5 477.0,418.4 474.4,435.7 468.7,448.6 460.4,462.4 448.4,475.1 434.1,484.5 417.9,491.8 397.6,496.1 373.3,495.3 348.6,488.6 327.6,476.2 309.7,458.5 295.4,436.4 285.5,405.9 285.2,372.6 295.3,336.9 317.3,305.9 350.7,280.7 386.3,267.9 421.5,266.1 456.6,272.5 490.1,289.5 515.8,312.6 535.6,340.4 548.8,373.6 554.5,409.8 549.4,449.9 535.3,485.8 510.7,519.6 481.0,545.8 448.2,560.9 413.9,570.8 376.5,571.5 340.0,565.7 303.9,552.0 271.8,529.2 248.0,503.5 229.6,474.9 213.5,436.8 208.9,410.9 208.6,383.8 219.7,320.4 247.2,270.1 284.2,232.4 330.8,204.6 383.0,191.0 438.3,190.3 488.0,202.4 533.1,226.2 569.6,256.9 601.4,300.1 620.9,343.5 629.1,387.3 629.9,419.9 629.1,430.4"/>
+    <polyline stroke-width="1.25" points="701.4,399.7 700.1,431.6 693.4,473.0 680.2,514.0 656.0,559.6 624.8,602.3 586.2,637.8 545.6,664.4 503.4,684.1 457.5,695.8 410.4,701.3 362.7,699.9 317.5,691.1 272.4,673.7 232.0,645.0 197.7,624.2 165.2,590.2 141.7,555.2 120.5,513.1 99.0,427.1 98.2,411.0 102.2,347.2 118.0,291.2 149.0,231.5 190.7,183.2 239.8,143.8 297.0,116.1 357.7,101.3 416.1,98.7 477.4,108.5 532.1,128.3 582.9,160.0 624.1,197.5 661.4,249.5 686.8,306.1 700.3,363.0 702.0,400.2"/>
+  </g>
+</svg>
+<text class="sym-name" x="255" y="158" text-anchor="middle">The Sky Eye</text>
+<text class="sym-emotion" x="255" y="172" text-anchor="middle">Calm</text>
+
+<!-- CELL 2,0: The Shriek (Surprise) -->
+<svg x="345" y="8" width="160" height="130" viewBox="80 80 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-width="1.36" stroke-linecap="round" fill="none">
+    <line x1="400.1" y1="400.4" x2="699.8" y2="403.5"/>
+    <line x1="399.7" y1="400.7" x2="663.5" y2="543.9"/>
+    <line x1="400.4" y1="400.0" x2="566.7" y2="651.5"/>
+    <line x1="399.3" y1="400.0" x2="427.9" y2="697.9"/>
+    <line x1="400.2" y1="399.3" x2="281.5" y2="674.8"/>
+    <line x1="400.2" y1="399.8" x2="176.9" y2="602.8"/>
+    <line x1="400.0" y1="400.6" x2="107.8" y2="465.2"/>
+    <line x1="398.9" y1="400.3" x2="111.1" y2="318.5"/>
+    <line x1="399.9" y1="399.7" x2="170.6" y2="215.3"/>
+    <line x1="399.3" y1="401.1" x2="300.2" y2="123.6"/>
+    <line x1="400.2" y1="400.2" x2="427.8" y2="99.8"/>
+    <line x1="400.6" y1="399.9" x2="567.0" y2="149.4"/>
+    <line x1="399.6" y1="399.8" x2="654.7" y2="236.7"/>
+    <circle cx="400.0" cy="400.0" r="9.0"/>
+  </g>
+</svg>
+<text class="sym-name" x="425" y="158" text-anchor="middle">The Shriek</text>
+<text class="sym-emotion" x="425" y="172" text-anchor="middle">Surprise</text>
+
+<!-- CELL 3,0: The Pitiful Story (Sadness) -->
+<svg x="515" y="18" width="160" height="120" viewBox="240 310 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="274.0,451.3 308.8,332.4 337.1,442.2 376.1,334.0 398.3,434.5 423.7,333.5 462.2,445.8 507.9,334.2 531.6,434.7"/>
+    <polyline points="274.0,444.9 290.8,443.8 307.6,443.5 324.4,443.5 341.2,443.7 358.0,443.5 374.8,443.5 391.6,442.9 408.4,444.1 425.2,443.9 442.0,443.9 458.8,443.4 475.6,443.9 492.4,442.7 509.2,442.8 526.0,442.5"/>
+  </g>
+</svg>
+<text class="sym-name" x="595" y="158" text-anchor="middle">The Pitiful Story</text>
+<text class="sym-emotion" x="595" y="172" text-anchor="middle">Sadness</text>
+
+<!-- ── ROW 2 ── -->
+
+<!-- CELL 0,1: The Kind Soul (Happy) -->
+<svg x="5" y="210" width="160" height="120" viewBox="120 60 560 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline stroke-width="1.12" points="259.2,310.3 301.4,310.4 343.7,310.4 385.9,310.4 414.1,310.4 456.3,310.5 498.6,310.5 526.7,310.5 540.8,310.3"/>
+    <polyline stroke-width="1.12" stroke-opacity="1.00" points="559.9,310.1 554.4,275.9 546.2,255.6 534.3,237.4 519.0,220.8 500.7,205.9 479.8,193.9 457.3,185.1 433.2,178.9 408.4,176.0 383.4,176.9 358.4,180.5 335.1,187.6 312.8,197.4 292.7,210.6 275.7,225.9 261.6,243.2 249.2,262.5 241.0,296.3 239.9,310.5"/>
+    <polyline stroke-width="1.12" stroke-opacity="0.72" points="655.8,310.6 650.4,265.0 639.2,232.3 621.5,201.7 598.8,173.4 571.2,148.7 539.7,128.0 504.3,111.9 466.2,100.1 426.6,93.9 386.6,93.2 346.6,97.6 308.5,107.3 272.1,122.2 238.9,141.3 209.7,164.9 185.5,191.6 166.2,222.0 152.6,253.9 145.3,287.8 144.0,310.6"/>
+  </g>
+</svg>
+<text class="sym-name" x="85" y="352" text-anchor="middle">The Kind Soul</text>
+<text class="sym-emotion" x="85" y="366" text-anchor="middle">Happy</text>
+
+<!-- CELL 1,1: The Watcher (Fear) -->
+<svg x="175" y="205" width="160" height="130" viewBox="180 180 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="280.6,276.4 317.1,281.5 365.0,286.7 404.4,284.6 438.5,288.7 482.7,285.2 518.5,283.8 513.0,295.2 514.8,328.8 512.7,382.1 517.3,403.4 516.4,433.6 513.0,459.1 516.6,513.6 490.7,517.7 441.7,519.4 396.4,516.9 356.5,517.3 311.8,514.6 281.1,519.4 285.1,457.9 282.6,420.8 286.7,400.0 281.7,345.7 280.0,318.3 284.3,291.6"/>
+    <line x1="232.9" y1="231.9" x2="306.1" y2="306.7"/>
+    <line x1="566.3" y1="232.2" x2="493.1" y2="304.9"/>
+    <line x1="232.0" y1="566.1" x2="304.8" y2="493.0"/>
+    <line x1="566.2" y1="565.3" x2="490.9" y2="497.4"/>
+    <circle cx="400.0" cy="400.0" r="10.0"/>
+  </g>
+</svg>
+<text class="sym-name" x="255" y="352" text-anchor="middle">The Watcher</text>
+<text class="sym-emotion" x="255" y="366" text-anchor="middle">Fear</text>
+
+<!-- CELL 2,1: The Bitter Root (Disgust) -->
+<svg x="345" y="212" width="160" height="118" viewBox="220 340 330 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="234.7,364.6 254.4,365.7 274.1,361.7 293.8,364.1 313.4,363.9 333.1,365.6 352.8,364.0 372.5,364.5 392.1,363.1 411.8,364.7 431.5,363.9 451.2,364.3 470.8,364.2 490.5,364.1 510.2,364.8 529.8,365.5"/>
+    <polyline points="262.0,364.6 265.2,371.3 269.0,378.6 273.5,392.2 276.4,403.9 279.8,423.7 278.3,433.3 273.8,442.3 269.1,457.5"/>
+    <polyline points="331.7,364.6 337.4,370.9 341.1,384.8 348.2,402.2 348.3,411.5 348.0,423.6 348.2,443.6"/>
+    <polyline points="367.4,364.6 370.1,372.7 377.2,383.0 383.9,397.4 380.3,416.8 370.9,431.1 367.5,437.6"/>
+    <polyline points="439.1,364.6 447.4,372.1 455.9,385.3 464.2,399.5 454.1,407.8 443.1,418.0 435.5,431.8 446.7,459.0 450.4,466.6"/>
+    <polyline points="489.8,364.6 490.7,371.6 491.2,384.9 492.8,407.4 499.7,417.2 508.2,426.4 504.2,434.6 503.2,444.2 500.1,465.6"/>
+  </g>
+</svg>
+<text class="sym-name" x="425" y="352" text-anchor="middle">The Bitter Root</text>
+<text class="sym-emotion" x="425" y="366" text-anchor="middle">Disgust</text>
+
+<!-- CELL 3,1: The Horizon (Neutral) -->
+<svg x="515" y="214" width="160" height="116" viewBox="160 270 470 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#c9a84c" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="187.4,400.7 208.7,400.3 229.9,401.2 251.2,399.0 272.5,400.3 293.7,400.7 315.0,399.3 336.2,399.7 357.5,399.8 378.7,400.5 400.0,399.4 421.3,400.0 442.5,400.9 463.8,400.8 485.0,400.3 506.3,400.4 527.5,400.9 548.8,401.3 570.1,400.6 591.3,398.7 612.6,400.6"/>
+    <polyline points="432.4,287.9 431.1,299.1 432.2,310.3 431.5,321.5 432.5,332.8 430.4,344.0 431.9,355.2 431.6,366.4 432.4,377.6 430.3,388.8 431.7,400.0 431.9,411.2 431.6,422.4 433.3,433.6 432.3,444.8 430.5,456.0 431.6,467.2 432.0,478.5 432.0,489.7 431.8,500.9 432.2,512.1"/>
+  </g>
+</svg>
+<text class="sym-name" x="595" y="352" text-anchor="middle">The Horizon</text>
+<text class="sym-emotion" x="595" y="366" text-anchor="middle">Neutral</text>
+
+<!-- Bottom caption -->
+<text font-family="'IBM Plex Mono','Courier New',monospace" font-size="9" letter-spacing="0.14em" fill="rgba(201,168,76,0.45)" x="340" y="390" text-anchor="middle">ORACLE HOBO LEXICON · EIGHT MARKS · EIGHT EMOTIONAL CLASSIFICATIONS</text>
+</svg>

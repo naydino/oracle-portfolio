@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle — The Oracle That Wears Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Core palette */
+  --void: #0A0A0A;
+  --cream: #F7F4EF;
+  --cream-alt: #EEEAE3;
+  --gold: #C9A84C;
+  --gold-dim: #8a6f2e;
+  --charcoal: #1A1A1A;
+
+  /* Text scales on cream */
+  --ink: #1A1A1A;
+  --ink-mid: #3a3a3a;
+  --ink-mute: #6a6a6a;
+  --ink-faint: #8a8078;
+
+  /* Rules and surfaces */
+  --rule: rgba(201,168,76,0.2);
+  --rule-soft: rgba(26,26,26,0.07);
+  --rule-mid: rgba(26,26,26,0.1);
+  --gold-pale: rgba(201,168,76,0.06);
+  --gold-faintest: rgba(201,168,76,0.05);
+
+  /* Legacy aliases (kept so existing rules don't break) */
+  --surface: #EEEAE3;
+  --surface-2: #F0ECE3;
+  --border: rgba(201,168,76,0.22);
+  --border-subtle: rgba(26,26,26,0.07);
+  --cream-dim: #3a3a3a;
+  --cream-mid: #6a6a6a;
+  --cream-muted: #8a8078;
+
+  /* Typography */
+  --serif: 'EB Garamond', serif;
+  --display: 'Cinzel', serif;
+  --logo: 'Cinzel Decorative', serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --max: 880px;
+  --gutter: clamp(1.5rem, 5vw, 4rem);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.1rem var(--gutter);
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 0.5px solid rgba(201,168,76,0.18);
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(16px);
+}
+.nav-logo {
+  font-family: var(--logo); font-size: 13px;
+  letter-spacing: 0.28em; color: var(--gold); text-decoration: none;
+}
+.nav-meta {
+  font-family: var(--mono); font-size: 10px;
+  color: rgba(26,26,26,0.45); letter-spacing: 0.08em;
+}
+
+/* HERO — stays dark */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--gutter) 5.5rem;
+  position: relative; overflow: hidden;
+  background: var(--void);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 60% 38%, rgba(201,168,76,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 65% at 25% 72%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    var(--void);
+}
+.hero-bg::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(247,244,239,0.5) 60%, var(--cream) 100%);
+  pointer-events: none;
+}
+.hero-img-slot {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(10,10,10,0.25) 0%,
+    rgba(10,10,10,0.72) 65%,
+    var(--void) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-img-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  color: rgba(247,244,239,0.5); text-align: center; line-height: 1.8;
+  border: 0.5px solid rgba(247,244,239,0.12); padding: 1.5rem 3rem;
+}
+.hero-content { position: relative; z-index: 2; max-width: var(--max); }
+.hero-kicker {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+  color: var(--gold-dim); text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  animation: fadeUp 1s ease 0.3s both;
+}
+.hero-kicker::before {
+  content: ''; display: block; width: 2rem; height: 0.5px; background: var(--gold-dim);
+}
+.hero-title {
+  font-family: var(--logo);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 1; letter-spacing: 0.08em; color: var(--cream);
+  margin-bottom: 0.4rem;
+  animation: fadeUp 1s ease 0.5s both;
+}
+.hero-subtitle {
+  font-family: var(--display); font-size: clamp(0.8rem, 2vw, 1rem);
+  letter-spacing: 0.24em; color: var(--gold); margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  animation: fadeUp 1s ease 0.7s both;
+}
+.hero-intro {
+  max-width: 540px; font-size: 1.1rem; line-height: 1.75;
+  color: rgba(247,244,239,0.78); font-style: italic;
+  animation: fadeUp 1s ease 0.9s both;
+}
+.hero-scroll {
+  position: absolute; bottom: 2.25rem; right: var(--gutter);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+  color: rgba(247,244,239,0.4); writing-mode: vertical-rl;
+  display: flex; align-items: center; gap: 0.75rem;
+  z-index: 3;
+}
+.hero-scroll::after {
+  content: ''; display: block; width: 0.5px; height: 3rem;
+  background: linear-gradient(to bottom, rgba(247,244,239,0.4), transparent);
+}
+
+/* LAYOUT — .page becomes a full-bleed band; inner content holds the column */
+.page { background: transparent; }
+.page.alt { background: var(--cream-alt); }
+.page > section { max-width: var(--max); margin: 0 auto; padding: 5.5rem var(--gutter); }
+
+.divider {
+  width: 100%; height: 0.5px;
+  background: linear-gradient(to right, transparent, var(--rule), transparent);
+}
+
+/* SECTION LABELS */
+.section-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em;
+  color: var(--gold-dim); text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.section-label::after {
+  content: ''; display: block; flex: 1; height: 0.5px; background: var(--rule);
+}
+
+h2.section-title {
+  font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+  font-weight: 400; letter-spacing: 0.08em; color: var(--ink);
+  margin-bottom: 2.5rem; line-height: 1.25;
+}
+
+/* SUBSECTION HEADS */
+.sub-head {
+  font-family: var(--display); font-size: 0.88rem;
+  font-weight: 400; letter-spacing: 0.12em; color: var(--gold);
+  text-transform: uppercase; margin: 3rem 0 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.sub-head::before {
+  content: ''; display: block; width: 1.25rem; height: 0.5px; background: var(--gold-dim);
+}
+
+/* BODY TEXT */
+p { margin-bottom: 1.2rem; color: var(--ink-mid); }
+p:last-child { margin-bottom: 0; }
+
+/* PULL QUOTE — stays dark */
+.pullquote {
+  background: var(--void);
+  border-left: 3px solid var(--gold);
+  padding: 1.75rem 2rem 1.75rem 2.25rem;
+  margin: 3rem 0;
+}
+.pullquote p {
+  font-family: var(--serif); font-size: 1.25rem; font-style: italic;
+  line-height: 1.65; color: var(--cream); margin: 0;
+}
+
+/* IMAGE SLOTS */
+.img-slot {
+  width: 100%; background: var(--cream-alt);
+  border: 0.5px solid rgba(201,168,76,0.35);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  transition: border-color 200ms ease, transform 300ms ease;
+}
+.img-slot:hover {
+  border-color: rgba(201,168,76,0.65);
+}
+.img-slot--hero    { min-height: 460px; margin: 2.5rem 0; }
+.img-slot--large   { min-height: 360px; margin: 2rem 0; }
+.img-slot--medium  { min-height: 280px; margin: 2rem 0; }
+.img-slot--small   { min-height: 200px; margin: 1.5rem 0; }
+.img-slot--sq      { min-height: 240px; aspect-ratio: 1; margin: 0; }
+.img-slot--full {
+  margin-left: calc(-1 * var(--gutter));
+  margin-right: calc(-1 * var(--gutter));
+  min-height: 420px;
+}
+.img-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.13em;
+  color: var(--gold-dim); text-align: center; padding: 2.5rem;
+  line-height: 1.75;
+}
+figcaption {
+  font-family: var(--mono); font-size: 11px; color: var(--gold-dim);
+  line-height: 1.65; margin-top: 0.6rem; font-style: italic; letter-spacing: 0.02em;
+}
+
+/* GRIDS */
+.grid-2 {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem; margin: 2rem 0;
+}
+.grid-3 {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem; margin: 2rem 0;
+}
+
+/* POSSESSION STRIP */
+.possession-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; margin: 2.5rem 0;
+  background: var(--rule);
+}
+.possession-frame {
+  background: var(--cream-alt); aspect-ratio: 9/14;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0.75rem; position: relative; overflow: hidden;
+}
+.possession-pct {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold);
+}
+.possession-turn {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+  color: var(--gold-dim); margin-top: 0.2rem;
+}
+.possession-img-hint {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: var(--mono); font-size: 9px; color: rgba(26,26,26,0.3);
+  text-align: center; letter-spacing: 0.1em; line-height: 1.7;
+}
+
+/* STATE MACHINE DIAGRAM */
+.state-flow {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0; margin: 2rem 0;
+  background: var(--cream-alt);
+  border: 0.5px solid rgba(201,168,76,0.2);
+  border-left: 2px solid var(--gold-dim);
+  padding: 1.5rem 2rem;
+}
+.state-node {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--ink); white-space: nowrap;
+}
+.state-node.active { color: var(--gold); }
+.state-arrow {
+  font-family: var(--mono); font-size: 13px; color: var(--gold-dim);
+  margin: 0 0.5rem;
+}
+.state-note {
+  width: 100%; margin-top: 1rem; padding-top: 0.75rem;
+  border-top: 0.5px solid rgba(26,26,26,0.08);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  color: var(--gold-dim); font-style: italic;
+}
+
+/* REINTERPRETATION */
+.reinterp {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 0; margin: 2.5rem 0; align-items: start;
+}
+.reinterp-col { }
+.reinterp-arrow-col {
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 2.5rem;
+}
+.reinterp-arrow { font-family: var(--mono); font-size: 20px; color: var(--gold-dim); }
+.reinterp-heading {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold-dim);
+  margin-bottom: 0.75rem; padding: 0 1rem;
+}
+.reinterp-item {
+  padding: 0.6rem 1rem; border-left: 1.5px solid var(--gold-dim);
+  margin-bottom: 2px; font-family: var(--serif); font-style: italic;
+  font-size: 16px; color: var(--ink-mid); line-height: 1.5;
+}
+
+/* PIPELINE */
+.pipeline {
+  font-family: var(--mono); font-size: 12.5px; line-height: 2.1;
+  color: var(--ink-mid); background: var(--cream-alt);
+  border: 0.5px solid rgba(201,168,76,0.2); border-left: 2px solid var(--gold-dim);
+  padding: 1.75rem 2rem; margin: 2rem 0; letter-spacing: 0.04em;
+}
+.pipeline .pl-group {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold-dim); display: block; margin-top: 1.25rem; margin-bottom: 0.15rem;
+}
+.pipeline .pl-group:first-child { margin-top: 0; }
+.pipeline .pl-node { color: var(--ink); }
+.pipeline .pl-arrow { color: var(--gold-dim); margin: 0 0.4rem; }
+
+/* AGENTIC TABLE */
+.agentic-table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+.agentic-table th {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold-dim);
+  text-align: left; padding: 0.5rem 0.75rem 0.75rem 0;
+  border-bottom: 0.5px solid rgba(201,168,76,0.3);
+}
+.agentic-table td {
+  font-family: var(--serif); font-size: 16px;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 0.5px solid var(--rule-soft);
+  vertical-align: top; line-height: 1.55; color: var(--ink-mid);
+}
+.agentic-table td:first-child {
+  font-family: var(--display); font-size: 12px; letter-spacing: 0.1em;
+  color: var(--gold); white-space: nowrap; padding-right: 1.5rem;
+  font-style: normal;
+}
+
+/* DESIGN QUESTION EVOLUTION */
+.design-q {
+  margin: 2.5rem 0;
+  display: flex; flex-direction: column; gap: 1px;
+  background: rgba(201,168,76,0.18);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.design-q-row {
+  background: var(--cream); padding: 1.1rem 1.5rem;
+  display: grid; grid-template-columns: 72px 1fr; gap: 1.5rem; align-items: start;
+}
+.design-q-phase {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  color: var(--gold-dim); text-transform: uppercase; padding-top: 0.1rem;
+}
+.design-q-text {
+  font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--ink-mid);
+}
+.design-q-row.active .design-q-text { color: var(--gold); }
+.design-q-sub {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  color: var(--ink-faint); margin-top: 0.2rem; font-style: normal;
+}
+
+/* WHAT TESTING CHANGED TABLE */
+.testing-table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+.testing-table th {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold-dim);
+  text-align: left; padding: 0.5rem 0 0.75rem;
+  border-bottom: 0.5px solid rgba(201,168,76,0.3);
+}
+.testing-table td {
+  font-family: var(--serif); font-size: 15.5px;
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 0.5px solid var(--rule-soft);
+  vertical-align: top; line-height: 1.55; color: var(--ink-mid);
+}
+.testing-table td:first-child {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em;
+  color: var(--ink-mute); padding-right: 1.25rem; width: 45%;
+}
+
+/* SYMBOL GRID */
+.symbol-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1px; margin: 2rem 0;
+  background: rgba(201,168,76,0.15);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.symbol-cell {
+  background: var(--cream); padding: 1.25rem;
+  transition: background 150ms ease;
+}
+.symbol-cell:hover { background: var(--cream-alt); }
+.symbol-name {
+  font-family: var(--display); font-size: 13px;
+  letter-spacing: 0.08em; color: var(--ink); margin-bottom: 0.2rem;
+}
+.symbol-emotion {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.14em; color: var(--gold-dim); text-transform: uppercase;
+}
+
+/* ITERATION ITEMS */
+.iteration-list { list-style: none; margin: 2rem 0; }
+.iteration-item {
+  padding: 1.75rem 0; border-bottom: 0.5px solid var(--rule-mid);
+  display: grid; grid-template-columns: 52px 1fr; gap: 1.5rem; align-items: start;
+}
+.iteration-id {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  color: var(--gold-dim); white-space: nowrap; padding-top: 0.15rem;
+}
+.iteration-content h3 {
+  font-family: var(--display); font-size: 13px; font-weight: 400;
+  letter-spacing: 0.1em; color: var(--ink); margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+.iteration-content p { font-size: 16px; color: var(--ink-mid); line-height: 1.75; }
+.iteration-tag {
+  display: inline-block; margin-top: 0.6rem;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  color: var(--gold-dim); border: 0.5px solid rgba(138,111,46,0.4);
+  padding: 0.1rem 0.5rem;
+}
+
+/* TEAM */
+.team-domain-intro {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  color: var(--gold-dim); text-transform: uppercase; margin-bottom: 2rem;
+  line-height: 2;
+}
+.team-member { margin-bottom: 2.5rem; }
+.team-member-name {
+  font-family: var(--display); font-size: 1rem; font-weight: 400;
+  letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.2rem;
+}
+.team-member-role {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+  color: var(--gold-dim); text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.team-member p { font-size: 16px; color: var(--ink-mid); }
+
+/* RECEIPT MOCK — untouched */
+.receipt-wrap { display: flex; gap: 2.5rem; align-items: flex-start; flex-wrap: wrap; margin: 2rem 0; }
+.receipt-mock {
+  background: #f0ece3; color: #1a1a1a;
+  padding: 1.75rem; min-width: 280px; max-width: 310px;
+  font-family: var(--mono); font-size: 11px; line-height: 1.85;
+  border-top: 3px solid #1a1a1a; flex-shrink: 0;
+}
+.receipt-mock .r-title {
+  font-family: var(--display); font-size: 11.5px; letter-spacing: 0.14em;
+  text-align: center; margin-bottom: 1rem; padding-bottom: 0.75rem;
+  border-bottom: 0.5px solid #ccc;
+}
+.receipt-mock .r-row {
+  display: flex; justify-content: space-between;
+  border-bottom: 0.5px solid #ddd8cc; padding: 0.2rem 0;
+}
+.receipt-mock .r-key { color: #6b6560; }
+.receipt-mock .r-val { font-weight: 500; text-align: right; max-width: 55%; }
+.receipt-mock .r-footer {
+  margin-top: 1rem; text-align: center; color: #6b6560;
+  font-size: 10px; border-top: 0.5px solid #ccc; padding-top: 0.75rem; line-height: 1.9;
+}
+.receipt-note { flex: 1; min-width: 240px; font-size: 16px; color: var(--ink-mid); }
+.receipt-note p { color: var(--ink-mid); }
+
+/* OracleGallery wireframe device */
+.gallery-device {
+  max-width: 360px; margin: 2rem 0;
+  border: 0.5px solid rgba(26,26,26,0.18); overflow: hidden;
+  background: var(--cream);
+}
+.gallery-bar {
+  background: #1a1a1a; padding: 0.55rem 1rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.gallery-url { font-family: var(--mono); font-size: 9px; color: rgba(247,244,239,0.45); letter-spacing: 0.04em; }
+.gallery-logo { font-family: var(--logo); font-size: 11px; letter-spacing: 0.18em; color: var(--gold); }
+.gallery-hero {
+  background: var(--void); padding: 2rem 1.5rem 1.5rem; text-align: center;
+}
+.gallery-kicker { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; color: rgba(201,168,76,0.7); text-transform: uppercase; margin-bottom: 0.75rem; }
+.gallery-mark-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.1em; color: var(--cream); margin-bottom: 0.3rem; }
+.gallery-emotion { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--gold); }
+.gallery-section { padding: 1rem 1.25rem; border-bottom: 0.5px solid rgba(26,26,26,0.1); }
+.gallery-section-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.4rem; }
+.gallery-oracle-text { font-size: 14px; line-height: 1.7; color: var(--ink-mid); font-style: italic; }
+.gallery-row { display: flex; justify-content: space-between; padding: 0.25rem 0; border-bottom: 0.5px solid rgba(26,26,26,0.06); font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; }
+.gallery-key { color: var(--gold-dim); }
+.gallery-val { color: var(--ink); font-weight: 500; }
+.gallery-theme { display: inline-block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; border: 0.5px solid rgba(138,111,46,0.45); color: var(--gold-dim); padding: 0.1rem 0.45rem; margin: 0.15rem 0.15rem 0 0; text-transform: uppercase; }
+.gallery-cta { padding: 1rem 1.25rem; }
+.gallery-btn { display: block; background: var(--void); color: var(--gold); font-family: var(--display); font-size: 11px; letter-spacing: 0.12em; padding: 0.7rem; margin-bottom: 0.5rem; text-align: center; border: none; width: 100%; cursor: pointer; }
+.gallery-btn-ghost { display: block; background: transparent; color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; padding: 0.6rem; border: 0.5px solid rgba(26,26,26,0.22); width: 100%; text-align: center; cursor: pointer; }
+
+/* CLOSING — stays dark */
+.closing-band { background: var(--void); }
+.closing { padding: 8rem 0 6rem; text-align: center; }
+.closing-line {
+  font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-style: italic; color: var(--cream); letter-spacing: 0.02em; line-height: 1.4;
+}
+.closing-rule { width: 3rem; height: 0.5px; background: var(--gold); margin: 2.5rem auto; }
+.closing-meta {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+  color: rgba(247,244,239,0.45); text-transform: uppercase; line-height: 2.2;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* JOURNEY ARC */
+.journey-arc {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 1px; margin: 2.5rem 0;
+  background: rgba(201,168,76,0.18);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.journey-step {
+  background: var(--cream); padding: 1.5rem 1rem;
+  display: flex; flex-direction: column; align-items: flex-start;
+  transition: background 150ms ease;
+}
+.page.alt .journey-step { background: var(--cream-alt); }
+.journey-step:hover { background: var(--cream-alt); }
+.page.alt .journey-step:hover { background: var(--cream); }
+.journey-num {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em;
+  color: var(--gold-dim); margin-bottom: 0.5rem;
+}
+.journey-label {
+  font-family: var(--display); font-size: 12px; letter-spacing: 0.08em;
+  color: var(--ink); margin-bottom: 0.4rem; line-height: 1.3;
+}
+.journey-note {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  color: var(--ink-mute); line-height: 1.6;
+}
+.journey-risk {
+  display: inline-block; margin-top: 0.6rem;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+  color: var(--gold-dim); border: 0.5px solid rgba(138,111,46,0.4); padding: 0.1rem 0.4rem;
+}
+
+/* VISITOR TENSION */
+.visitor-tension {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin: 2rem 0;
+  background: rgba(201,168,76,0.18);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.vt-col { background: var(--cream); padding: 1.75rem; }
+.page.alt .vt-col { background: var(--cream-alt); }
+.vt-label {
+  font-family: var(--display); font-size: 11px; letter-spacing: 0.12em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;
+}
+.vt-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.4rem 0; border-bottom: 0.5px solid var(--rule-soft);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em;
+}
+.vt-attr { color: var(--gold-dim); }
+.vt-val  { color: var(--ink-mid); text-align: right; max-width: 55%; }
+
+/* RESEARCH CONCLUSIONS */
+.research-conclusion {
+  margin: 2.5rem 0; padding: 2rem;
+  border: 0.5px solid rgba(201,168,76,0.22); background: rgba(201,168,76,0.05);
+  border-left: 2px solid var(--gold-dim);
+}
+.research-conclusion p {
+  font-family: var(--serif); font-size: 17px; font-style: italic;
+  color: var(--ink-mid); line-height: 1.8; margin: 0;
+}
+
+/* PROTOTYPE GRID */
+.proto-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem; margin: 2rem 0;
+}
+.proto-tag {
+  display: inline-block; margin-bottom: 0.4rem;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold-dim);
+  border: 0.5px solid rgba(138,111,46,0.4); padding: 0.1rem 0.45rem;
+}
+
+/* TEAM DOMAIN CARD */
+.team-domain {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; margin: 2rem 0;
+  background: rgba(201,168,76,0.18);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.team-domain-col { background: var(--cream); padding: 1.75rem 1.5rem; }
+.page.alt .team-domain-col { background: var(--cream-alt); }
+.tdc-domain {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.75rem;
+}
+.tdc-name {
+  font-family: var(--display); font-size: 13px; letter-spacing: 0.1em;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.tdc-body {
+  font-family: var(--serif); font-size: 15px; color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+/* ─── DESIGN SYSTEM SECTION ─── */
+.ds-register-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin: 1.75rem 0; background: rgba(201,168,76,0.2);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.dsr-doc {
+  background: var(--cream); padding: 1.75rem;
+}
+.page.alt .dsr-doc { background: var(--cream-alt); }
+.dsr-inst { background: var(--void); padding: 1.75rem; }
+.dsr-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.4rem;
+}
+.dsr-tag-inst {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+}
+.dsr-title {
+  font-family: var(--display); font-size: 14px; letter-spacing: 0.08em;
+  color: var(--ink); margin-bottom: 0.6rem;
+}
+.dsr-title-inst {
+  font-family: var(--display); font-size: 14px; letter-spacing: 0.08em;
+  color: var(--cream); margin-bottom: 0.6rem;
+}
+.dsr-desc { font-family: var(--serif); font-size: 14.5px; color: var(--ink-mid); line-height: 1.6; }
+.dsr-desc-inst { font-family: var(--serif); font-size: 14.5px; color: rgba(247,244,239,0.7); line-height: 1.6; }
+
+.ds-palette {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; margin: 1.75rem 0; background: rgba(201,168,76,0.2);
+}
+.dsp-swatch { min-height: 84px; display: flex; align-items: flex-end; padding: 0.7rem 0.8rem; }
+.dsp-void { background: var(--void); }
+.dsp-cream { background: var(--cream); border: 0.5px solid rgba(201,168,76,0.25); }
+.dsp-gold { background: var(--gold); }
+.dsp-charcoal { background: var(--charcoal); }
+.dsp-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5; }
+.on-dark { color: var(--cream); }
+.on-light { color: var(--ink); }
+
+.ds-type-specimen {
+  border: 0.5px solid rgba(201,168,76,0.22); margin: 1.75rem 0;
+  background: var(--cream);
+}
+.page.alt .ds-type-specimen { background: var(--cream-alt); }
+.dst-row {
+  display: flex; align-items: baseline; gap: 1.5rem;
+  padding: 1rem 1.25rem; border-bottom: 0.5px solid var(--rule-soft);
+}
+.dst-row:last-child { border-bottom: none; }
+.dst-spec {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  color: var(--gold-dim); min-width: 200px; flex-shrink: 0; line-height: 1.55;
+}
+.dst-logo { font-family: var(--logo); font-size: 1.5rem; letter-spacing: 0.18em; color: var(--gold); }
+.dst-display { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0.06em; color: var(--ink); }
+.dst-serif { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--ink-mid); line-height: 1.7; }
+.dst-mono { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-mute); letter-spacing: 0.08em; }
+
+.ds-motion-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin: 1.75rem 0; background: rgba(201,168,76,0.2);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.dsm-cell { background: var(--cream); padding: 1.1rem 1.25rem; }
+.page.alt .dsm-cell { background: var(--cream-alt); }
+.dsm-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--gold-dim); margin-bottom: 0.3rem; }
+.dsm-use { font-family: var(--serif); font-size: 14px; color: var(--ink-mid); font-style: italic; line-height: 1.55; }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* PRINT-ONLY block */
+.print-only { display: none; }
+
+/* RESPONSIVE */
+@media (max-width: 620px) {
+  .journey-arc { grid-template-columns: 1fr 1fr; }
+  .visitor-tension { grid-template-columns: 1fr; }
+  .team-domain { grid-template-columns: 1fr; }
+  .proto-grid { grid-template-columns: 1fr 1fr; }
+  .possession-strip { grid-template-columns: repeat(2, 1fr); }
+  .reinterp { grid-template-columns: 1fr; }
+  .reinterp-arrow-col { display: none; }
+  .state-flow { gap: 0.25rem; }
+  .nav-meta { display: none; }
+  .ds-register-grid, .ds-palette, .ds-motion-grid { grid-template-columns: 1fr; }
+  .dst-row { flex-direction: column; gap: 0.4rem; }
+  .dst-spec { min-width: unset; }
+}
+
+/* PRINT */
+@media print {
+  nav { display: none; }
+  body { background: var(--cream); }
+  .hero { min-height: 60vh; padding: 2rem 0; page-break-after: always; }
+  section { page-break-inside: avoid; }
+  .img-slot {
+    border: 0.5px solid rgba(201,168,76,0.5);
+    min-height: 120px !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pullquote {
+    background: var(--void) !important;
+    color: var(--cream) !important;
+    border-left: 3px solid var(--gold) !important;
+  }
+  .closing-band, .closing { background: var(--void) !important; }
+  .dsr-inst, .gallery-hero, .gallery-bar { background: var(--void) !important; }
+  .print-only { display: block !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ORACLE</a>
+  <span class="nav-meta">Nadine Allan · Andrey Dyakov · Dmitrii Kazantsev · IADE M-CCIA 2026</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div aria-hidden="true" style="position:absolute;inset:0;opacity:0.12;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:0;">
+      <canvas id="oracle-arc-canvas" width="600" height="600"></canvas>
+      <script>
+(function() {
+  var canvas = document.getElementById('oracle-arc-canvas');
+  var ctx = canvas.getContext('2d');
+  var W = 600, H = 600;
+  var SYMBOLS = [
+    { draw: function(ctx,cx,cy,r) { var s=r/100; ctx.save(); ctx.translate(cx-50*s,cy-40*s); ctx.scale(s,s); ctx.beginPath(); var pts=[[0,50],[20,20],[40,50],[60,20],[80,50],[100,20]]; ctx.moveTo(pts[0][0],pts[0][1]); for(var k=1;k<pts.length;k++) ctx.lineTo(pts[k][0],pts[k][1]); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); ctx.beginPath(); for(var i=0;i<=360;i++){var a=(i/360)*Math.PI*4;var rad=(i/360)*r*0.8;var x=Math.cos(a)*rad;var y=Math.sin(a)*rad;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.stroke(); ctx.beginPath(); ctx.arc(0,0,r*0.9,0,Math.PI*2); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); for(var i=0;i<12;i++){var a=(i/12)*Math.PI*2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke();} ctx.beginPath(); ctx.arc(0,0,r*0.12,0,Math.PI*2); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); var n=4,tw=r*1.6,th=r*0.7,sx=-tw/2; ctx.beginPath(); ctx.moveTo(sx,th*0.3); for(var i=0;i<n;i++){ctx.lineTo(sx+(i+0.5)*(tw/n),-th*0.4);ctx.lineTo(sx+(i+1)*(tw/n),th*0.3);} ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx,th*0.3); ctx.lineTo(sx+tw,th*0.3); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); var arcs=[0.4,0.7,1.0]; for(var i=0;i<arcs.length;i++){ctx.beginPath();ctx.arc(0,r*0.2,r*arcs[i],Math.PI,0);ctx.stroke();} ctx.beginPath(); ctx.moveTo(-r*0.1,r*0.2); ctx.lineTo(r*0.1,r*0.2); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); var s=r*0.7; ctx.strokeRect(-s,-s,s*2,s*2); var corners=[[-1,-1],[1,-1],[-1,1],[1,1]]; for(var i=0;i<corners.length;i++){ctx.beginPath();ctx.moveTo(corners[i][0]*r,corners[i][1]*r);ctx.lineTo(corners[i][0]*s,corners[i][1]*s);ctx.stroke();} ctx.beginPath(); ctx.arc(0,0,r*0.12,0,Math.PI*2); ctx.stroke(); ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); var w=r*1.8,sx=-w/2; ctx.beginPath(); ctx.moveTo(sx,0); ctx.lineTo(sx+w,0); ctx.stroke(); var offs=[0.5,0.7,0.45,0.65,0.55]; for(var i=0;i<5;i++){var x=sx+(i+0.5)*(w/5);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,r*offs[i]);ctx.stroke();} ctx.restore(); }},
+    { draw: function(ctx,cx,cy,r) { ctx.save(); ctx.translate(cx,cy); var ww=r*1.8; ctx.beginPath(); ctx.moveTo(-ww/2,0); ctx.lineTo(ww/2,0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,-r*0.9); ctx.lineTo(0,r*0.9); ctx.stroke(); ctx.restore(); }}
+  ];
+  var N=SYMBOLS.length;
+  var ARC_CX=W*0.5, ARC_CY=H*0.42, ARC_R=Math.min(W,H)*0.42;
+  var ARC_START=Math.PI*1.15, ARC_END=Math.PI*1.85;
+  var SYM_R=36, STEP_MS=600, FADE_MS=400;
+  var activeIndex=0, opacities=new Array(N).fill(0), lastTime=0, stepTimer=0;
+  function getPos(i){var t=i/(N-1);var a=ARC_START+t*(ARC_END-ARC_START);return{x:ARC_CX+Math.cos(a)*ARC_R,y:ARC_CY+Math.sin(a)*ARC_R};}
+  function drawFrame(ts){
+    ctx.clearRect(0,0,W,H);
+    var dt=lastTime?ts-lastTime:0; lastTime=ts; stepTimer+=dt;
+    if(stepTimer>=STEP_MS){stepTimer=0;activeIndex=(activeIndex+1)%N;}
+    for(var i=0;i<N;i++){var target=i===activeIndex?1.0:0.08;var spd=dt/FADE_MS;opacities[i]=target>opacities[i]?Math.min(target,opacities[i]+spd):Math.max(target,opacities[i]-spd);}
+    for(var i=0;i<N;i++){var p=getPos(i);ctx.save();ctx.globalAlpha=opacities[i];ctx.strokeStyle='rgba(201,168,76,1)';ctx.lineWidth=opacities[i]>0.5?2.5:1.2;ctx.lineCap='round';ctx.lineJoin='round';SYMBOLS[i].draw(ctx,p.x,p.y,SYM_R);ctx.restore();}
+    requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
+})();
+      </script>
+    </div>
+  </div>
+  <img src="portfolio_assets/oracle_hero_installation.png"
+       alt="Oracle installation — dark gallery, portrait monitor lit, plotter visible"
+       style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;">
+  <div class="hero-content">
+    <div class="hero-kicker">Interactive Installation · 2026</div>
+    <h1 class="hero-title">Oracle</h1>
+    <p class="hero-subtitle">The Oracle That Wears Us</p>
+    <p class="hero-intro">A ritual machine that reads the emotional residue in a visitor's voice and translates it into a physical symbolic mark — making interior experience visible.</p>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- SECTION 00.5 — RESEARCH FOUNDATIONS -->
+<div class="page">
+<section id="research">
+  <div class="section-label">Research Foundations</div>
+  <h2 class="section-title">Research Foundations</h2>
+
+  <p>Oracle began as a technical prototype in February 2026 — a TouchDesigner pipeline connecting speech recognition, language generation, and voice synthesis to a generative oracle figure. Phase 1 UX research ran alongside the early build, establishing the conceptual and structural framework that shaped the final interaction design. The research findings did not confirm original assumptions — they replaced them.</p>
+
+  <div class="sub-head">Visitor Journey</div>
+
+  <p>The Phase 1 journey map structured the visitor arc across five experiential thresholds. Three of the five identified risks directly predicted what usability testing later confirmed.</p>
+
+  <div class="journey-arc">
+    <div class="journey-step">
+      <div class="journey-num">01</div>
+      <div class="journey-label">Anticipation</div>
+      <div class="journey-note">Visitor approaches. No clear entry cue. System already watching.</div>
+      <div class="journey-risk">Risk: no signifier</div>
+    </div>
+    <div class="journey-step">
+      <div class="journey-num">02</div>
+      <div class="journey-label">Uncertainty</div>
+      <div class="journey-note">What does this ask of me? How do I begin? What counts as correct?</div>
+      <div class="journey-risk">Risk: cognitive overload</div>
+    </div>
+    <div class="journey-step">
+      <div class="journey-num">03</div>
+      <div class="journey-label">Surrender</div>
+      <div class="journey-note">The visitor speaks. The machine listens. The visitor cannot fully know what it hears.</div>
+    </div>
+    <div class="journey-step">
+      <div class="journey-num">04</div>
+      <div class="journey-label">Interpretation</div>
+      <div class="journey-note">The oracle responds. The portrait emerges. The mark is drawn. Meaning accumulates.</div>
+    </div>
+    <div class="journey-step">
+      <div class="journey-num">05</div>
+      <div class="journey-label">Reflection</div>
+      <div class="journey-note">The receipt is held. The cloth is seen. The experience becomes legible only after it ends.</div>
+      <div class="journey-risk">Risk: abrupt closure</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="portfolio_assets/phase1_journey.png"
+         alt="Phase 1 user journey map — five thresholds, three identified risks"
+         loading="lazy"
+         style="width:100%;display:block;object-fit:cover;">
+    <figcaption>Phase 1 journey map. All three flagged risks — absent entry signifier,
+    cognitive overload, abrupt closure — were confirmed by Round 1 usability testing.</figcaption>
+  </figure>
+  <figure>
+    <img src="portfolio_assets/phase1_architecture.png"
+         alt="Phase 1 information architecture — Oracle as distributed system of interpretation"
+         loading="lazy"
+         style="width:100%;display:block;object-fit:cover;">
+    <figcaption>Phase 1 information architecture. Oracle is a distributed cognition system —
+    voice, presence, and speech processed through separate specialist components before
+    converging in the oracle's response.</figcaption>
+  </figure>
+
+  <div class="sub-head">Storyboard</div>
+
+  <p>The Phase 1 storyboard mapped the experiential arc as a six-panel narrative sequence —
+  from the visitor's first encounter with the installation through to the collective memory
+  the cloth holds after they leave. The storyboard established the emotional and spatial
+  logic of the interaction before the interface was designed.</p>
+
+  <figure>
+    <img src="portfolio_assets/phase1_storyboard.png"
+         alt="Phase 1 storyboard — six panels: first encounter, approach, engagement, expression, transformation, accumulation"
+         loading="lazy"
+         style="width:100%;display:block;">
+    <figcaption>Phase 1 storyboard. Six experiential stages: First Encounter · Approach ·
+    Engagement · Expression · Transformation · Accumulation. The storyboard established
+    the ritual arc before a single interface element was designed.</figcaption>
+  </figure>
+
+
+  <div class="sub-head">Visitor Orientations</div>
+
+  <p>Rather than demographic personas, Phase 1 research and subsequent testing converged on two interpretive orientations toward ambiguity — a stronger predictor of visitor experience than age, technical literacy, or prior AI familiarity.</p>
+
+  <div class="visitor-tension">
+    <div class="vt-col">
+      <div class="vt-label">Open Visitor</div>
+      <div class="vt-row"><span class="vt-attr">Entry mode</span><span class="vt-val">accepts ambiguity</span></div>
+      <div class="vt-row"><span class="vt-attr">Delay reading</span><span class="vt-val">deliberation</span></div>
+      <div class="vt-row"><span class="vt-attr">Symbol response</span><span class="vt-val">projects meaning</span></div>
+      <div class="vt-row"><span class="vt-attr">Frame</span><span class="vt-val">interpretive / artistic</span></div>
+      <div class="vt-row"><span class="vt-attr">Testing rounds</span><span class="vt-val">Rounds 1–4 · majority of participants</span></div>
+    </div>
+    <div class="vt-col">
+      <div class="vt-label">Framework Visitor</div>
+      <div class="vt-row"><span class="vt-attr">Entry mode</span><span class="vt-val">seeks navigable affordances</span></div>
+      <div class="vt-row"><span class="vt-attr">Delay reading</span><span class="vt-val">system failure</span></div>
+      <div class="vt-row"><span class="vt-attr">Symbol response</span><span class="vt-val">expects explanation</span></div>
+      <div class="vt-row"><span class="vt-attr">Frame</span><span class="vt-val">procedural / technical</span></div>
+      <div class="vt-row"><span class="vt-attr">Testing rounds</span><span class="vt-val">Rounds 1–4 · minority of participants</span></div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="portfolio_assets/phase1_persona.png" alt="Phase 1 persona — Alex, 24. Pain points: response latency, unclear setup, speech recognition failure." loading="lazy" style="width:100%;display:block;object-fit:cover;">
+    <figcaption>Phase 1 user persona. Each identified pain point — latency, unclear entry, STT failure — became a direct design target in Phase 2.</figcaption>
+  </figure>
+
+  <div class="sub-head">Research Conclusions</div>
+
+  <div class="research-conclusion">
+    <p>Early testing revealed that visitors did not experience Oracle as a conversational interface but as a ritualized interpretive encounter. They were not asking who authored the output — they were asking whether the system understood them. This shifted the design away from authorship and toward recognition, pacing, and the legibility of machine perception.</p>
+  </div>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION — DESIGN SYSTEM -->
+<div class="page alt">
+<section id="identity">
+  <div class="section-label">Visual Identity</div>
+  <h2 class="section-title">Design System</h2>
+
+  <p>Oracle operates in two visual registers — not two separate systems. One visual language, two environments: the installation screen and everything that exists outside it. The tension between these two registers is the system's central design argument. The machine's space is void and gold. The world the visitor returns to is cream and charcoal.</p>
+
+  <div class="sub-head">Two Registers</div>
+
+  <p>The Document Register governs all outputs that exist outside the installation: the receipt, the web archive, reports, printed materials, and this document. Light, legible, unhurried. The Installation Register governs what appears on the oracle's screen — void black ground, cream text, gold mark. Used sparingly outside the installation context, and only when the oracle's presence is deliberately invoked.</p>
+
+  <div class="ds-register-grid">
+    <div class="dsr-doc">
+      <div class="dsr-tag">Document Register</div>
+      <div class="dsr-title">Cream — the default</div>
+      <div class="dsr-desc">Website, receipt, reports, printed materials. Light, legible, unhurried.</div>
+    </div>
+    <div class="dsr-inst">
+      <div class="dsr-tag-inst">Installation Register</div>
+      <div class="dsr-title-inst">Void — contextual only</div>
+      <div class="dsr-desc-inst">Oracle screen, symbol reference, full-bleed portrait sections only.</div>
+    </div>
+  </div>
+
+  <p>Gold is the only colour that appears in both registers. On void black it reads as luminous, symbolic, sacred. On cream it reads as aged, material, printed. The same hue produces entirely different perceptual effects depending on the ground it sits on. The oracle's gold follows the visitor out of the machine and into the world.</p>
+
+  <div class="sub-head">Colour</div>
+
+  <div class="ds-palette">
+    <div class="dsp-swatch dsp-void">
+      <span class="dsp-name on-dark">Void Black<br>#0A0A0A</span>
+    </div>
+    <div class="dsp-swatch dsp-cream">
+      <span class="dsp-name on-light">Cream<br>#F7F4EF</span>
+    </div>
+    <div class="dsp-swatch dsp-gold">
+      <span class="dsp-name on-light">Oracle Gold<br>#C9A84C</span>
+    </div>
+    <div class="dsp-swatch dsp-charcoal">
+      <span class="dsp-name on-dark">Charcoal<br>#1A1A1A</span>
+    </div>
+  </div>
+
+  <div class="sub-head">Typography</div>
+
+  <p>Cinzel Decorative is reserved strictly for the logotype — ORACLE, and nothing else. Using it elsewhere would dilute the mark. Cinzel handles all structural headings and navigation. The pairing of engraved Roman letterforms with a humanist Garamond body creates the visual tension between ancient form and printed matter that the installation requires. IBM Plex Mono carries the machine's voice — all system output, session data, metadata, and measurement values appear in mono to distinguish machine-generated content from human-authored prose.</p>
+
+  <div class="ds-type-specimen">
+    <div class="dst-row">
+      <span class="dst-spec">Cinzel Decorative · Logotype only</span>
+      <span class="dst-logo">ORACLE</span>
+    </div>
+    <div class="dst-row">
+      <span class="dst-spec">Cinzel · Section titles, nav</span>
+      <span class="dst-display">The Oracle That Wears Us</span>
+    </div>
+    <div class="dst-row">
+      <span class="dst-spec">EB Garamond · All body text</span>
+      <span class="dst-serif">Body text reads in EB Garamond — unhurried, analog, intentional.</span>
+    </div>
+    <div class="dst-row">
+      <span class="dst-spec">IBM Plex Mono · Labels, system output</span>
+      <span class="dst-mono">SESSION · 20260520_155337 · CALM 0.72</span>
+    </div>
+  </div>
+
+  <div class="sub-head">Motion</div>
+
+  <p>Motion was designed as pacing, not decoration. The oracle moves at ritual speed. The possession crossfade takes 1.8 seconds — long enough to feel like transformation rather than transition. The arc spinner cycles slowly enough to be atmospheric rather than urgent. No animation in the installation performs without functional purpose. The single exception is the arc spinner during IDLE state — it is both atmospheric and informational: it signals the system is alive.</p>
+
+  <div class="ds-motion-grid">
+    <div class="dsm-cell">
+      <div class="dsm-name">--dur-fast · 200ms</div>
+      <div class="dsm-use">UI state transitions — ring opacity, subtitle fade</div>
+    </div>
+    <div class="dsm-cell">
+      <div class="dsm-name">--dur-medium · 600ms</div>
+      <div class="dsm-use">Arc spinner symbol cycle, receipt fade-in</div>
+    </div>
+    <div class="dsm-cell">
+      <div class="dsm-name">--dur-slow · 1800ms</div>
+      <div class="dsm-use">Possession crossfade — visitor merging with oracle</div>
+    </div>
+    <div class="dsm-cell">
+      <div class="dsm-name">--dur-ritual · 4000ms</div>
+      <div class="dsm-use">AWAKENING beat entry — the oracle's waking pace</div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 01 — THE WORK -->
+<div class="page">
+<section id="work">
+  <div class="section-label">01</div>
+  <h2 class="section-title">The Work</h2>
+
+  <p>Oracle is an embodied AI installation structured as a ritual encounter.</p>
+
+  <p>A visitor approaches a portrait screen. They speak. Over four turns of directed conversation, the system interprets the emotional texture of their voice while gradually transforming their image into the oracle itself. At the end of the interaction, a CNC plotter inscribes a symbolic mark onto a collective cloth and a thermal printer produces a receipt documenting what the machine perceived.</p>
+
+  <p>The installation asks a simple question:</p>
+
+  <div class="pullquote">
+    <p>What does it feel like to be interpreted by a system that cannot explain itself?</p>
+  </div>
+
+  <p>Oracle does not produce a single reading of the visitor. It continuously translates them across multiple modalities simultaneously. A spoken object becomes part of an image-generation prompt. The emotional register of the visitor's voice becomes geometric parameters inside a symbolic mark. No output is treated as the "correct" version of the visitor. Oracle frames identity as something continuously reconstructed across systems, interpretations, and material forms.</p>
+
+  <p>The same conversation produces:</p>
+
+  <figure style="margin:2rem 0;">
+    <svg width="100%" viewBox="0 0 680 420" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Oracle multi-modal reinterpretation diagram</title>
+<desc>Diagram showing how visitor inputs — voice, face, language, hesitation, named object, emotional tone — flow through Oracle and are reinterpreted as multiple simultaneous outputs: transformed portrait, emotional classification, symbolic inscription, printed receipt, persistent archive, and collective cloth trace.</desc>
+<defs>
+<marker id="arrow-ri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<mask id="imagine-text-gaps-40e56h" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="680" height="420" fill="white"/><rect x="225.1974334716797" y="8" width="229.6051025390625" height="16.727272033691406" fill="black" rx="2"/><rect x="36.546875" y="34" width="126.90624237060547" height="16.727272033691406" fill="black" rx="2"/><rect x="310.9644775390625" y="34" width="58.071022033691406" height="16.727272033691406" fill="black" rx="2"/><rect x="515.9573974609375" y="34" width="128.08522033691406" height="16.727272033691406" fill="black" rx="2"/><rect x="78.20169830322266" y="61.36363983154297" width="43.596588134765625" height="21.27272605895996" fill="black" rx="2"/><rect x="81.48294830322266" y="101.36363983154297" width="37.03409004211426" height="21.272733688354492" fill="black" rx="2"/><rect x="65.93607330322266" y="141.36363220214844" width="68.12783813476562" height="21.27272605895996" fill="black" rx="2"/><rect x="62.34942626953125" y="181.3636474609375" width="75.30113220214844" height="21.27272605895996" fill="black" rx="2"/><rect x="50.474430084228516" y="221.36363220214844" width="99.05113220214844" height="21.27272605895996" fill="black" rx="2"/><rect x="46.13494110107422" y="261.3636474609375" width="107.73011016845703" height="21.27272605895996" fill="black" rx="2"/><rect x="315.5596618652344" y="177.36363220214844" width="48.880680084228516" height="21.27272605895996" fill="black" rx="2"/><rect x="307.5979919433594" y="198.72726440429688" width="64.80397415161133" height="18.698180198669434" fill="black" rx="2"/><rect x="517.1363525390625" y="61.36363983154297" width="145.72726440429688" height="21.27272605895996" fill="black" rx="2"/><rect x="512.88916015625" y="101.36363983154297" width="154.22158813476562" height="21.272733688354492" fill="black" rx="2"/><rect x="519.13916015625" y="141.36363220214844" width="141.72158813476562" height="21.27272605895996" fill="black" rx="2"/><rect x="535.9502563476562" y="181.3636474609375" width="108.09942626953125" height="21.27272605895996" fill="black" rx="2"/><rect x="525.5880737304688" y="221.36363220214844" width="128.82386016845703" height="21.27272605895996" fill="black" rx="2"/><rect x="516.2272338867188" y="261.3636474609375" width="147.5454559326172" height="21.27272605895996" fill="black" rx="2"/><rect x="37.5269889831543" y="320.1817932128906" width="124.9460220336914" height="18.698180198669434" fill="black" rx="2"/><rect x="50.87215805053711" y="336.1817932128906" width="98.25567626953125" height="18.698180198669434" fill="black" rx="2"/><rect x="185.92897033691406" y="320.1817932128906" width="308.3921203613281" height="18.545454025268555" fill="black" rx="2"/><rect x="530.0482788085938" y="320.1817932128906" width="119.90340423583984" height="18.698180198669434" fill="black" rx="2"/><rect x="537.3707275390625" y="336.1817932128906" width="105.2585220336914" height="18.698180198669434" fill="black" rx="2"/><rect x="167.61221313476562" y="381.1817932128906" width="344.7755432128906" height="18.545454025268555" fill="black" rx="2"/></mask></defs>
+<text x="340" y="20" text-anchor="middle" style="fill:rgb(156,154,146);letter-spacing:0.18em;font-size:10px;text-transform:uppercase;font-family:sans-serif;">MULTI-MODAL REINTERPRETATION</text>
+<text x="100" y="46" text-anchor="middle" style="fill:rgb(156,154,146);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;font-family:sans-serif;">visitor enters as</text>
+<text x="340" y="46" text-anchor="middle" style="fill:rgb(156,154,146);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;font-family:sans-serif;">oracle</text>
+<text x="580" y="46" text-anchor="middle" style="fill:rgb(156,154,146);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;font-family:sans-serif;">oracle produces</text>
+<g><rect x="40" y="56" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="72" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">voice</text></g>
+<g><rect x="40" y="96" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="112" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">face</text></g>
+<g><rect x="40" y="136" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="152" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">language</text></g>
+<g><rect x="40" y="176" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="192" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">hesitation</text></g>
+<g><rect x="40" y="216" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="232" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">named object</text></g>
+<g><rect x="40" y="256" width="120" height="32" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="100" y="272" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">emotional tone</text></g>
+<line x1="160" y1="72" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<line x1="160" y1="112" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<line x1="160" y1="152" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<line x1="160" y1="192" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<line x1="160" y1="232" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<line x1="160" y1="272" x2="290" y2="195" stroke="#1D9E75" stroke-width="0.8" fill="none" opacity="0.5" marker-end="url(#arrow-ri)"/>
+<g><rect x="290" y="160" width="100" height="70" rx="8" stroke-width="1" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:1px;"/><text x="340" y="188" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">oracle</text><text x="340" y="208" text-anchor="middle" dominant-baseline="central" style="fill:rgb(175,169,236);font-family:sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:central;">interprets</text></g>
+<line x1="390" y1="180" x2="520" y2="76" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)" mask="url(#imagine-text-gaps-40e56h)"/>
+<line x1="390" y1="190" x2="520" y2="116" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)" mask="url(#imagine-text-gaps-40e56h)"/>
+<line x1="390" y1="195" x2="520" y2="156" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)"/>
+<line x1="390" y1="200" x2="520" y2="196" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)"/>
+<line x1="390" y1="210" x2="520" y2="236" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)"/>
+<line x1="390" y1="220" x2="520" y2="276" stroke="#534AB7" stroke-width="0.8" fill="none" opacity="0.55" marker-end="url(#arrow-ri)" mask="url(#imagine-text-gaps-40e56h)"/>
+<g><rect x="520" y="56" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="72" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">transformed portrait</text></g>
+<g><rect x="520" y="96" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="112" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">emotion classification</text></g>
+<g><rect x="520" y="136" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="152" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">symbolic inscription</text></g>
+<g><rect x="520" y="176" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="192" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">printed receipt</text></g>
+<g><rect x="520" y="216" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="232" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">persistent archive</text></g>
+<g><rect x="520" y="256" width="140" height="32" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="590" y="272" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">collective cloth trace</text></g>
+<line x1="40" y1="310" x2="640" y2="310" stroke="rgba(222,220,209,0.15)" stroke-width="0.5"/>
+<text x="100" y="334" text-anchor="middle" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;text-anchor:middle;">personal · ephemeral</text>
+<text x="100" y="350" text-anchor="middle" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;text-anchor:middle;">held in the body</text>
+<text x="340" y="334" text-anchor="middle" style="fill:rgb(194,192,182);font-style:italic;font-family:sans-serif;font-size:12px;text-anchor:middle;">no single output is the "correct" version of the visitor</text>
+<text x="590" y="334" text-anchor="middle" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;text-anchor:middle;">material · persistent</text>
+<text x="590" y="350" text-anchor="middle" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;text-anchor:middle;">held by the world</text>
+<text x="340" y="395" text-anchor="middle" style="fill:rgb(156,154,146);letter-spacing:0.08em;font-family:sans-serif;font-size:12px;text-anchor:middle;">oracle · the oracle that wears us · iade m-ccia · 2026</text>
+</svg>
+    <figcaption>Multi-modal reinterpretation — six visitor inputs flow through Oracle and are simultaneously reinterpreted as six distinct outputs. No single output is the definitive version of the visitor.</figcaption>
+  </figure>
+
+  <div class="reinterp">
+    <div class="reinterp-col">
+      <div class="reinterp-heading">Visitor enters as</div>
+      <div class="reinterp-item">voice</div>
+      <div class="reinterp-item">face</div>
+      <div class="reinterp-item">language</div>
+      <div class="reinterp-item">hesitation</div>
+      <div class="reinterp-item">named object</div>
+      <div class="reinterp-item">emotional tone</div>
+    </div>
+    <div class="reinterp-arrow-col">
+      <div class="reinterp-arrow">→</div>
+    </div>
+    <div class="reinterp-col">
+      <div class="reinterp-heading">Oracle produces</div>
+      <div class="reinterp-item">transformed portrait</div>
+      <div class="reinterp-item">emotional classification</div>
+      <div class="reinterp-item">symbolic inscription</div>
+      <div class="reinterp-item">printed receipt</div>
+      <div class="reinterp-item">persistent archive entry</div>
+      <div class="reinterp-item">collective trace on cloth</div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>"Oracle is not a single AI system. It is a chain of interpretive systems, each one translating the visitor into a different form."</p>
+  </div>
+
+  <div class="design-q">
+    <div class="design-q-row">
+      <span class="design-q-phase">Phase 1</span>
+      <div>
+        <div class="design-q-text">Who is the author of what Oracle produces?</div>
+        <div class="design-q-sub">Designer's framing — focused on the pipeline, the LLM, creative authorship.</div>
+      </div>
+    </div>
+    <div class="design-q-row">
+      <span class="design-q-phase">Phase 2</span>
+      <div>
+        <div class="design-q-text">How am I being seen?</div>
+        <div class="design-q-sub">Emerged through testing — visitors were asking whether the system understood them.</div>
+      </div>
+    </div>
+    <div class="design-q-row active">
+      <span class="design-q-phase">Phase 3</span>
+      <div>
+        <div class="design-q-text">Do I recognise myself in what the system produced?</div>
+        <div class="design-q-sub">The transformed portrait failed to be recognisable as the specific visitor — explicitation was failing.</div>
+      </div>
+    </div>
+  </div>
+
+  <p>This shift — from authorship to recognition — emerged through usability testing and became the conceptual center of the installation.</p>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 02 — THE ENCOUNTER -->
+<div class="page alt">
+<section id="encounter">
+  <div class="section-label">02</div>
+  <h2 class="section-title">The Encounter</h2>
+
+  <p>The interaction unfolds across nine designed states. The visitor does not navigate an interface. The oracle controls the progression. The state machine functions simultaneously as information architecture, pacing structure, ritual choreography, and interaction logic.</p>
+
+  <div class="state-flow">
+    <span class="state-node">IDLE</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">AWAKENING</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">CAPTURE</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node active">LISTENING</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">PROCESSING</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">SPEAKING</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">INSCRIBING</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">RECEIPT</span>
+    <span class="state-arrow">→</span>
+    <span class="state-node">RESET</span>
+    <div class="state-note">The state machine is the information architecture. There are no menus, no navigation, no choices.</div>
+  </div>
+
+  <figure style="margin:2rem 0;">
+    <svg width="100%" viewBox="0 0 717.67 589.43" role="img" style="" xmlns="http://www.w3.org/2000/svg">
+<title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Oracle ritual arc diagram</title>
+<desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Vertical descent showing seven experiential stages of the Oracle encounter, each annotated with bodily posture, emotional tension, system visibility, oracle dominance, and visitor transformation.</desc>
+<defs>
+<marker id="arrow-arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<mask id="imagine-text-gaps-w1h75i" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="717.67" height="589.43" fill="white"/><rect x="209.4703369140625" y="7.999790191650391" width="261.0592956542969" height="16.727540016174316" fill="black" rx="2"/><rect x="97.65290069580078" y="35.99979019165039" width="56.69420623779297" height="16.727540016174316" fill="black" rx="2"/><rect x="316.7382507324219" y="35.99979019165039" width="46.523536682128906" height="16.727540016174316" fill="black" rx="2"/><rect x="484.5440979003906" y="35.99979019165039" width="138.91183471679688" height="16.727540016174316" fill="black" rx="2"/><rect x="61.927703857421875" y="76.18156433105469" width="128.14456939697266" height="18.774250984191895" fill="black" rx="2"/><rect x="46.51544952392578" y="92.18157196044922" width="158.96908569335938" height="18.774250984191895" fill="black" rx="2"/><rect x="303.1158142089844" y="83.36345672607422" width="73.76842498779297" height="21.273090362548828" fill="black" rx="2"/><rect x="474" y="84.18157196044922" width="56.211238861083984" height="18.54576015472412" fill="black" rx="2"/><rect x="65.46471405029297" y="140.1815643310547" width="121.070556640625" height="18.77424430847168" fill="black" rx="2"/><rect x="53.227237701416016" y="156.18157958984375" width="145.54550170898438" height="18.77424430847168" fill="black" rx="2"/><rect x="297.5404052734375" y="147.36346435546875" width="84.91922760009766" height="21.273090362548828" fill="black" rx="2"/><rect x="490.0000305175781" y="148.18157958984375" width="64.77676010131836" height="18.774258613586426" fill="black" rx="2"/><rect x="62.85102081298828" y="204.18157958984375" width="126.29794311523438" height="18.77424430847168" fill="black" rx="2"/><rect x="44.590694427490234" y="220.1815643310547" width="162.81858825683594" height="18.774258613586426" fill="black" rx="2"/><rect x="304.1314392089844" y="211.3634490966797" width="71.73713302612305" height="21.273090362548828" fill="black" rx="2"/><rect x="518" y="212.1815643310547" width="98.03030395507812" height="18.77424430847168" fill="black" rx="2"/><rect x="55.97587585449219" y="268.18157958984375" width="140.04823303222656" height="18.774258613586426" fill="black" rx="2"/><rect x="41.93438720703125" y="284.18157958984375" width="168.13121032714844" height="18.774258613586426" fill="black" rx="2"/><rect x="289.0103759765625" y="275.3634338378906" width="101.979248046875" height="21.273090362548828" fill="black" rx="2"/><rect x="546" y="276.1815490722656" width="127.9457015991211" height="18.774258613586426" fill="black" rx="2"/><rect x="62.03424072265625" y="332.18157958984375" width="127.9314956665039" height="18.774258613586426" fill="black" rx="2"/><rect x="38.70278549194336" y="348.18157958984375" width="174.5944061279297" height="18.774258613586426" fill="black" rx="2"/><rect x="299.1739501953125" y="339.36346435546875" width="81.65211486816406" height="21.273090362548828" fill="black" rx="2"/><rect x="572" y="340.18157958984375" width="139.63629150390625" height="18.774258613586426" fill="black" rx="2"/><rect x="60.47881317138672" y="396.18157958984375" width="131.0423583984375" height="18.774258613586426" fill="black" rx="2"/><rect x="46.437320709228516" y="412.18157958984375" width="159.12533569335938" height="18.774258613586426" fill="black" rx="2"/><rect x="300.2251281738281" y="403.36346435546875" width="79.54979705810547" height="21.273090362548828" fill="black" rx="2"/><rect x="588" y="404.18157958984375" width="99.74908447265625" height="18.774258613586426" fill="black" rx="2"/><rect x="65.99739074707031" y="460.1815490722656" width="120.00519561767578" height="18.774258613586426" fill="black" rx="2"/><rect x="44.59779357910156" y="476.1816101074219" width="162.80438232421875" height="18.774258613586426" fill="black" rx="2"/><rect x="301.2975769042969" y="467.3634338378906" width="77.40486907958984" height="21.273090362548828" fill="black" rx="2"/><rect x="474" y="468.1815490722656" width="47.06332015991211" height="18.54576015472412" fill="black" rx="2"/><rect x="133.4815216064453" y="516.1815795898438" width="413.03692626953125" height="18.774258613586426" fill="black" rx="2"/><rect x="58.000003814697266" y="540.1815795898438" width="56.211238861083984" height="18.54576015472412" fill="black" rx="2"/><rect x="178" y="540.1815795898438" width="42.48936080932617" height="18.54576015472412" fill="black" rx="2"/><rect x="302" y="540.1815795898438" width="61.56646728515625" height="18.54576015472412" fill="black" rx="2"/><rect x="167.71519470214844" y="562.1815795898438" width="344.569580078125" height="18.54576015472412" fill="black" rx="2"/></mask></defs>
+<text x="340" y="20" text-anchor="middle" style="fill:var(--color-text-tertiary);letter-spacing:0.18em;font-size:10px;text-transform:uppercase;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">RITUAL ARC — EXPERIENTIAL DESCENT</text>
+<text x="126" y="48" text-anchor="middle" style="fill:var(--color-text-tertiary);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">visitor</text>
+<text x="340" y="48" text-anchor="middle" style="fill:var(--color-text-tertiary);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">stage</text>
+<text x="554" y="48" text-anchor="middle" style="fill:var(--color-text-tertiary);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">oracle dominance</text>
+<line x1="40" y1="56" x2="640" y2="56" stroke="var(--color-border-tertiary)" stroke-width="0.5" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<g><text x="126" y="90" text-anchor="middle" style="fill:rgb(194, 192, 182);stroke:none;font-family:sans-serif;font-size:12px;font-weight:400;text-anchor:middle;">approaching · curious</text><text x="126" y="106" text-anchor="middle" style="fill:rgb(156, 154, 146);stroke:none;font-family:sans-serif;font-size:12px;font-weight:400;text-anchor:middle;">body: upright, autonomous</text><g><rect x="268" y="72" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(68, 68, 65);stroke:rgb(180, 178, 169);stroke-width:0.5px;"/><text x="340" y="94" text-anchor="middle" dominant-baseline="central" style="fill:rgb(211, 209, 199);stroke:none;font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Approach</text></g><line x1="460" y1="94" x2="600" y2="94" stroke="rgba(222,220,209,0.15)" stroke-width="0.5" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="88" width="12" height="12" rx="2" fill="rgba(222,220,209,0.15)"/><text x="478" y="98" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">dormant</text></g>
+<line x1="340" y1="116" x2="340" y2="136" stroke="rgb(156,154,146)" stroke-width="0.8" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="154" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">orienting · uncertain</text><text x="126" y="170" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: shifting, searching</text><g><rect x="268" y="136" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(68, 68, 65);stroke:rgb(180, 178, 169);stroke-width:0.5px;"/><text x="340" y="158" text-anchor="middle" dominant-baseline="central" style="fill:rgb(211, 209, 199);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Orientation</text></g><line x1="460" y1="158" x2="600" y2="158" stroke="rgba(222,220,209,0.15)" stroke-width="0.5" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="152" width="28" height="12" rx="2" fill="rgba(222,220,209,0.3)"/><text x="494" y="162" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">appearing</text></g>
+<line x1="340" y1="180" x2="340" y2="200" stroke="rgb(156,154,146)" stroke-width="0.8" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="218" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">exposing · vulnerable</text><text x="126" y="234" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: still, upright, watched</text><g><rect x="268" y="200" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="340" y="222" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Exposure</text></g><line x1="460" y1="222" x2="600" y2="222" stroke="rgba(222,220,209,0.3)" stroke-width="0.8" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="216" width="56" height="12" rx="2" fill="rgba(222,220,209,0.3)"/><text x="522" y="226" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">listening, seeing</text></g>
+<line x1="340" y1="244" x2="340" y2="264" stroke="rgb(156,154,146)" stroke-width="0.8" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="282" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">speaking · surrendering</text><text x="126" y="298" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: leaning in, voice raised</text><g><rect x="268" y="264" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(8,80,65);stroke:rgb(93,202,165);stroke-width:0.5px;"/><text x="340" y="286" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159,225,203);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Interpretation</text></g><line x1="460" y1="286" x2="600" y2="286" stroke="rgba(222,220,209,0.3)" stroke-width="1.2" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="280" width="84" height="12" rx="2" fill="rgb(194,192,182)"/><text x="550" y="290" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">speaking, responding</text></g>
+<line x1="340" y1="308" x2="340" y2="328" stroke="rgb(156,154,146)" stroke-width="1" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="346" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">dissolving · becoming</text><text x="126" y="362" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: still, watching face shift</text><g><rect x="268" y="328" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="340" y="350" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Possession</text></g><line x1="460" y1="350" x2="600" y2="350" stroke="rgb(83,74,183)" stroke-width="2" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="344" width="110" height="12" rx="2" fill="rgb(83,74,183)"/><text x="576" y="354" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">transforming, dominant</text></g>
+<line x1="340" y1="372" x2="340" y2="392" stroke="rgb(156,154,146)" stroke-width="1.2" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="410" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">witnessing · absorbed</text><text x="126" y="426" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: watching plotter arm</text><g><rect x="268" y="392" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(60,52,137);stroke:rgb(175,169,236);stroke-width:0.5px;"/><text x="340" y="414" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206,203,246);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Inscription</text></g><line x1="460" y1="414" x2="600" y2="414" stroke="rgb(83,74,183)" stroke-width="2.5" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="408" width="126" height="12" rx="2" fill="rgb(60,52,137)"/><text x="592" y="418" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">silent, inscribing</text></g>
+<line x1="340" y1="436" x2="340" y2="456" stroke="rgb(156,154,146)" stroke-width="0.8" marker-end="url(#arrow-arc)"/>
+<g><text x="126" y="474" text-anchor="middle" style="fill:rgb(194, 192, 182);font-family:sans-serif;font-size:12px;text-anchor:middle;">reading · integrating</text><text x="126" y="490" text-anchor="middle" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;text-anchor:middle;">body: holding receipt, alone</text><g><rect x="268" y="456" width="144" height="44" rx="4" stroke-width="0.5" style="fill:rgb(68,68,65);stroke:rgb(180,178,169);stroke-width:0.5px;"/><text x="340" y="478" text-anchor="middle" dominant-baseline="central" style="fill:rgb(211,209,199);font-family:sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central;">Reflection</text></g><line x1="460" y1="478" x2="600" y2="478" stroke="rgba(222,220,209,0.15)" stroke-width="0.5" mask="url(#imagine-text-gaps-w1h75i)"/><rect x="460" y="472" width="12" height="12" rx="2" fill="rgba(222,220,209,0.15)"/><text x="478" y="482" style="fill:rgb(156, 154, 146);font-family:sans-serif;font-size:12px;">absent</text></g>
+<text x="340" y="530" text-anchor="middle" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;text-anchor:middle;">oracle dominance increases ↓ through possession, recedes at reflection</text>
+<rect x="40" y="544" width="16" height="10" rx="2" fill="rgba(222,220,209,0.15)"/>
+<text x="62" y="554" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;">dormant</text>
+<rect x="140" y="544" width="36" height="10" rx="2" fill="rgba(222,220,209,0.3)"/>
+<text x="182" y="554" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;">active</text>
+<rect x="240" y="544" width="60" height="10" rx="2" fill="rgb(83,74,183)"/>
+<text x="306" y="554" style="fill:rgb(156,154,146);font-family:sans-serif;font-size:12px;">dominant</text>
+<text x="340" y="576" text-anchor="middle" style="fill:rgb(156,154,146);letter-spacing:0.08em;font-family:sans-serif;font-size:12px;text-anchor:middle;">oracle · the oracle that wears us · iade m-ccia · 2026</text>
+</svg>
+    <figcaption>Ritual arc — seven experiential stages from Approach to Reflection. Oracle dominance increases through Possession and Inscription, then recedes as the visitor moves into Reflection holding the receipt.</figcaption>
+  </figure>
+
+  <figure>
+    <svg width="100%" viewBox="0 0 690 630" role="img" style="" xmlns="http://www.w3.org/2000/svg">
+<title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Oracle spatial encounter diagram</title>
+<desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Overhead plan view of the Oracle installation showing visitor position, camera, oracle screen, plotter, cloth, projection environment, and spatial thresholds with bodily actions and attention vectors.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<mask id="imagine-text-gaps-kpzjni" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="690" height="630" fill="white"/><rect x="197.0582275390625" y="8" width="285.8835144042969" height="16.727272033691406" fill="black" rx="2"/><rect x="48" y="36.18181610107422" width="141.08238220214844" height="18.7761812210083" fill="black" rx="2"/><rect x="271.5610656738281" y="82.18182373046875" width="136.87783813476562" height="18.698180198669434" fill="black" rx="2"/><rect x="218.64913940429688" y="98.18181610107422" width="242.70169067382812" height="18.776187896728516" fill="black" rx="2"/><rect x="290.67327880859375" y="134.1818084716797" width="98.65340423583984" height="18.7761812210083" fill="black" rx="2"/><rect x="268.2442932128906" y="149.99998474121094" width="143.5113525390625" height="16.727272033691406" fill="black" rx="2"/><rect x="183.13067626953125" y="229.36363220214844" width="53.7386360168457" height="21.27272605895996" fill="black" rx="2"/><rect x="166.69601440429688" y="246.72726440429688" width="86.60794830322266" height="18.698180198669434" fill="black" rx="2"/><rect x="314.81390380859375" y="237.3636474609375" width="50.37215805053711" height="21.27272605895996" fill="black" rx="2"/><rect x="300.4176025390625" y="316.1817932128906" width="79.1647720336914" height="18.545454025268555" fill="black" rx="2"/><rect x="291.2485656738281" y="367.3636474609375" width="97.50283813476562" height="21.27272605895996" fill="black" rx="2"/><rect x="262.07244873046875" y="386.7272644042969" width="155.8551025390625" height="18.698180198669434" fill="black" rx="2"/><rect x="285.4104919433594" y="459.3636169433594" width="109.17897033691406" height="21.27272605895996" fill="black" rx="2"/><rect x="331.078125" y="496.1817932128906" width="17.84375" height="18.545454025268555" fill="black" rx="2"/><rect x="292.0511169433594" y="512.1818237304688" width="95.89772033691406" height="18.698152542114258" fill="black" rx="2"/><rect x="161.89773559570312" y="236.1818084716797" width="90.1022720336914" height="18.698180198669434" fill="black" rx="2"/><rect x="442" y="238.18182373046875" width="48.568153381347656" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="204.1818084716797" width="97.98579406738281" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="218.18182373046875" width="34.91761589050293" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="234.18182373046875" width="79.9460220336914" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="248.18182373046875" width="88.0852279663086" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="264.18182373046875" width="61.210227966308594" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="314.18182373046875" width="110.78408813476562" height="18.77619457244873" fill="black" rx="2"/><rect x="52" y="330.1817932128906" width="34.91761589050293" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="346.1817932128906" width="86.89204406738281" height="18.77619457244873" fill="black" rx="2"/><rect x="52" y="384.18182373046875" width="87.1477279663086" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="400.18182373046875" width="34.91761589050293" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="416.1817932128906" width="103.48294830322266" height="18.698180198669434" fill="black" rx="2"/><rect x="52" y="431.1817932128906" width="93.0710220336914" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="464.1817932128906" width="93.05681610107422" height="18.545454025268555" fill="black" rx="2"/><rect x="52" y="480.18182373046875" width="87.27556610107422" height="18.698152542114258" fill="black" rx="2"/><rect x="52" y="495.18182373046875" width="92.11931610107422" height="18.698152542114258" fill="black" rx="2"/><rect x="516" y="206.1818084716797" width="105.4147720336914" height="18.545454025268555" fill="black" rx="2"/><rect x="485.9999694824219" y="230.1818084716797" width="86.2102279663086" height="18.77619457244873" fill="black" rx="2"/><rect x="485.9999694824219" y="256.18182373046875" width="80.21590423583984" height="18.77619457244873" fill="black" rx="2"/><rect x="485.9999694824219" y="282.18182373046875" width="92.23294830322266" height="18.77619457244873" fill="black" rx="2"/><rect x="274.3238525390625" y="548.1818237304688" width="131.3522720336914" height="18.545454025268555" fill="black" rx="2"/><rect x="167.61221313476562" y="576.1818237304688" width="344.7755432128906" height="18.545454025268555" fill="black" rx="2"/></mask></defs>
+<rect x="0" y="0" width="680" height="620" fill="none" style="fill:none;stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="20" text-anchor="middle" style="fill:var(--color-text-tertiary);letter-spacing:0.18em;font-size:10px;text-transform:uppercase;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">OVERHEAD PLAN — ORACLE INSTALLATION</text>
+<rect x="40" y="36" width="600" height="560" rx="4" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="4 4" style="fill:none;stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:4px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="52" y="50" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">gallery / room boundary</text>
+<ellipse cx="340" cy="100" rx="240" ry="45" fill="none" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="3 3" style="fill:none;stroke:rgba(222, 220, 209, 0.3);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:3px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="96" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">projection atmosphere</text>
+<text x="340" y="112" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">(ambient generative projection — Dmitrii)</text>
+<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+<rect x="252" y="128" width="176" height="32" rx="4" fill="none" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="2 2" style="fill:none;stroke:rgba(222, 220, 209, 0.3);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="148" text-anchor="middle" style="fill:var(--color-text-secondary);fill:rgb(194, 192, 182);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">[ hanging cloth ]</text>
+<text x="340" y="162" text-anchor="middle" style="fill:var(--color-text-tertiary);font-size:10px;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">collective inscription surface</text>
+</g>
+<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+<rect x="166" y="220" width="88" height="48" rx="4" stroke-width="0.5" style="fill:rgb(8, 80, 65);stroke:rgb(93, 202, 165);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="210" y="240" text-anchor="middle" dominant-baseline="central" style="fill:rgb(159, 225, 203);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central">plotter</text>
+<text x="210" y="256" text-anchor="middle" dominant-baseline="central" style="fill:rgb(93, 202, 165);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:central">CNC / Andrey</text>
+</g>
+<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+<rect x="304" y="220" width="72" height="56" rx="20" stroke-width="0.5" style="fill:rgb(99, 56, 6);stroke:rgb(239, 159, 39);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="248" text-anchor="middle" dominant-baseline="central" style="fill:rgb(250, 199, 117);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central">visitor</text>
+</g>
+<line x1="340" y1="276" x2="340" y2="316" stroke="var(--color-text-tertiary)" stroke-width="0.5" stroke-dasharray="2 2" style="fill:rgb(0, 0, 0);stroke:rgb(156, 154, 146);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="298" y="316" width="84" height="20" rx="2" fill="var(--color-border-tertiary)" style="fill:rgba(222, 220, 209, 0.15);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="330" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">camera zone</text>
+<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+<rect x="268" y="356" width="144" height="60" rx="4" stroke-width="0.5" style="fill:rgb(60, 52, 137);stroke:rgb(175, 169, 236);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="378" text-anchor="middle" dominant-baseline="central" style="fill:rgb(206, 203, 246);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central">oracle screen</text>
+<text x="340" y="396" text-anchor="middle" dominant-baseline="central" style="fill:rgb(175, 169, 236);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:central">720×1280 portrait · Arzopa</text>
+</g>
+<line x1="340" y1="340" x2="340" y2="352" stroke="var(--color-text-secondary)" stroke-width="0.8" marker-end="url(#arrow)" style="fill:none;stroke:rgb(156, 154, 146);color:rgb(255, 255, 255);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="340" y1="416" x2="340" y2="455" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="1 2" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.3);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
+<rect x="298" y="455" width="84" height="28" rx="4" stroke-width="0.5" style="fill:rgb(68, 68, 65);stroke:rgb(180, 178, 169);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="470" text-anchor="middle" dominant-baseline="central" style="fill:rgb(211, 209, 199);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:14px;font-weight:500;text-anchor:middle;dominant-baseline:central">thermal printer</text>
+</g>
+<text x="340" y="510" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">↓</text>
+<text x="340" y="526" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">entry threshold</text>
+<line x1="254" y1="246" x2="278" y2="246" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="1 2" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.3);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="248" y="250" text-anchor="end" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:end;dominant-baseline:auto">plotter → cloth</text>
+<line x1="220" y1="220" x2="280" y2="160" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="1 2" marker-end="url(#arrow-dim)" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="340" y1="220" x2="340" y2="164" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="1 2" marker-end="url(#arrow-dim)" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="376" y1="248" x2="442" y2="248" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="1 2" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.3);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="446" y="252" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">receipt</text>
+<rect x="50" y="200" width="110" height="100" rx="2" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="2 3" style="fill:none;stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="56" y="218" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">entry hesitation</text>
+<text x="56" y="232" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">zone</text>
+<text x="56" y="248" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">approaches ·</text>
+<text x="56" y="262" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">pauses · reads</text>
+<text x="56" y="278" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">invitation</text>
+<rect x="50" y="310" width="110" height="60" rx="2" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="2 3" style="fill:none;stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="56" y="328" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">capture alignment</text>
+<text x="56" y="344" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">zone</text>
+<text x="56" y="360" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">stands · aligns</text>
+<rect x="50" y="380" width="110" height="70" rx="2" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="2 3" style="fill:none;stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="56" y="398" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">interpretation</text>
+<text x="56" y="414" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">zone</text>
+<text x="56" y="430" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">speaks · watches</text>
+<text x="56" y="445" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">receives oracle</text>
+<rect x="50" y="460" width="110" height="60" rx="2" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="2 3" style="fill:none;stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:2px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="56" y="478" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">reflection zone</text>
+<text x="56" y="494" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">holds receipt ·</text>
+<text x="56" y="509" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">reads · departs</text>
+<line x1="160" y1="248" x2="304" y2="248" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="1 3" marker-end="url(#arrow-dim)" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="160" y1="340" x2="300" y2="320" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="1 3" marker-end="url(#arrow-dim)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="160" y1="415" x2="265" y2="380" stroke="var(--color-border-tertiary)" stroke-width="0.5" stroke-dasharray="1 3" marker-end="url(#arrow-dim)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-dasharray:1px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="520" y="220" style="fill:var(--color-text-secondary);fill:rgb(194, 192, 182);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">attention vectors</text>
+<line x1="352" y1="248" x2="340" y2="360" stroke="#BA7517" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrow-dim)" opacity="0.6" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgb(186, 117, 23);color:rgb(255, 255, 255);stroke-width:1px;stroke-dasharray:3px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="490" y="244" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">↑ gaze: oracle</text>
+<line x1="352" y1="244" x2="488" y2="244" stroke="var(--color-border-tertiary)" stroke-width="0.4" stroke-dasharray="1 2" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.4px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="354" y1="236" x2="356" y2="160" stroke="#185FA5" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrow-dim)" opacity="0.5" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgb(24, 95, 165);color:rgb(255, 255, 255);stroke-width:1px;stroke-dasharray:3px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="490" y="270" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">↑ gaze: cloth</text>
+<line x1="356" y1="236" x2="488" y2="268" stroke="var(--color-border-tertiary)" stroke-width="0.4" stroke-dasharray="1 2" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.4px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="352" y1="256" x2="350" y2="460" stroke="#3B6D11" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrow-dim)" opacity="0.5" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgb(59, 109, 17);color:rgb(255, 255, 255);stroke-width:1px;stroke-dasharray:3px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="490" y="296" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">↓ gaze: receipt</text>
+<line x1="350" y1="264" x2="488" y2="294" stroke="var(--color-border-tertiary)" stroke-width="0.4" stroke-dasharray="1 2" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.4px;stroke-dasharray:1px, 2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="562" text-anchor="middle" style="fill:var(--color-text-tertiary);fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">visitor movement axis</text>
+<line x1="200" y1="556" x2="480" y2="556" stroke="var(--color-border-tertiary)" stroke-width="0.5" marker-end="url(#arrow-dim)" mask="url(#imagine-text-gaps-kpzjni)" style="fill:rgb(0, 0, 0);stroke:rgba(222, 220, 209, 0.15);color:rgb(255, 255, 255);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<text x="340" y="590" text-anchor="middle" style="fill:var(--color-text-tertiary);letter-spacing:0.08em;fill:rgb(156, 154, 146);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">
+oracle · the oracle that wears us · iade m-ccia · 2026
+</text>
+</svg>
+    <figcaption>Spatial encounter plan — visitor position, camera zone, oracle screen, plotter, collective cloth, and projection atmosphere. Spatial thresholds and attention vectors show how the body moves through the installation.</figcaption>
+  </figure>
+
+
+  <div class="sub-head">Idle</div>
+
+  <p>The oracle waits. A slow arc-spinner cycles through eight symbolic marks while the screen invites participation: <em>"Every visitor leaves a mark on the cloth."</em> The camera is already watching.</p>
+
+  <figure>
+    <img src="portfolio_assets/round4_idle.png" alt="IDLE — arc spinner cycling through eight Hobo-derived symbols over void black ground" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+    <figcaption>IDLE state. The signifier text and arc spinner coexist without competing — the oracle makes its presence felt before any visitor has acted.</figcaption>
+  </figure>
+
+  <div class="sub-head">Awakening</div>
+
+  <p>The visitor is positioned physically before the system. The interaction was originally designed as a single uninterrupted sequence, but early testing revealed visitors could not simultaneously orient themselves spatially, understand the premise, and answer the opening provocation. The sequence was split into timed beats. The oracle first positions the body. Only afterward does it begin the ritual.</p>
+
+  <div class="grid-2">
+    <figure>
+      <img src="portfolio_assets/round4_awakening_beat1.png" alt="Beat 1 — Stand before me. Face the camera." loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Beat 1 positions the body before any content is delivered.</figcaption>
+    </figure>
+    <figure>
+      <img src="portfolio_assets/round4_awakening_beat2.png" alt="Beat 2 — You have been seen. There are four exchanges between us." loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Beat 2 names the ritual contract once the visitor is oriented.</figcaption>
+    </figure>
+  </div>
+  <figcaption style="margin-top: -1rem; margin-bottom: 1.5rem;">Separating orientation from provocation reduced cognitive overload during entry.</figcaption>
+
+  <div class="sub-head">Listening</div>
+
+  <p>The visitor speaks across four directed conversational turns. The interaction follows a structured arc: name something you carry; the oracle interprets the emotional residue surrounding it; the visitor contributes something back to the collective cloth.</p>
+
+  <p>The gold ring surrounding the oracle responds directly to microphone RMS input. It exists as a feedback mechanism without becoming instructional UI. The system admits — visually rather than verbally — that it is listening.</p>
+
+  <div class="grid-2">
+    <figure>
+      <img src="portfolio_assets/round4_speak.png" alt="LISTENING — audio-reactive ring swells with the visitor's voice" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>The ring confirms the microphone is open without stating so.</figcaption>
+    </figure>
+    <figure>
+      <div style="background:#0A0A0A;border-radius:4px;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+        <svg width="280" height="160" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" role="img">
+          <title>Oracle arc spinner — PROCESSING state</title>
+          <desc>Eight Hobo-derived gold symbols arranged in a semicircle arc, cycling during the PROCESSING state while the AI pipeline generates a response.</desc>
+          <defs>
+            <style>
+              @keyframes arc-fade-1 { 0%,100%{opacity:0.15} 12.5%{opacity:1} }
+              @keyframes arc-fade-2 { 0%,100%{opacity:0.15} 25%{opacity:1} }
+              @keyframes arc-fade-3 { 0%,100%{opacity:0.15} 37.5%{opacity:1} }
+              @keyframes arc-fade-4 { 0%,100%{opacity:0.15} 50%{opacity:1} }
+              @keyframes arc-fade-5 { 0%,100%{opacity:0.15} 62.5%{opacity:1} }
+              @keyframes arc-fade-6 { 0%,100%{opacity:0.15} 75%{opacity:1} }
+              @keyframes arc-fade-7 { 0%,100%{opacity:0.15} 87.5%{opacity:1} }
+              @keyframes arc-fade-8 { 0%,12.5%{opacity:1} 25%,100%{opacity:0.15} }
+              @media (prefers-reduced-motion: no-preference) {
+                .arc-s1{animation:arc-fade-1 2.4s ease-in-out infinite}
+                .arc-s2{animation:arc-fade-2 2.4s ease-in-out infinite}
+                .arc-s3{animation:arc-fade-3 2.4s ease-in-out infinite}
+                .arc-s4{animation:arc-fade-4 2.4s ease-in-out infinite}
+                .arc-s5{animation:arc-fade-5 2.4s ease-in-out infinite}
+                .arc-s6{animation:arc-fade-6 2.4s ease-in-out infinite}
+                .arc-s7{animation:arc-fade-7 2.4s ease-in-out infinite}
+                .arc-s8{animation:arc-fade-8 2.4s ease-in-out infinite}
+              }
+            </style>
+          </defs>
+          <!-- Symbol 1: thorns / star burst — top left -->
+          <g class="arc-s1" transform="translate(36,108) rotate(-130)">
+            <line x1="0" y1="-14" x2="0" y2="14" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="-10" y1="-10" x2="10" y2="10" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="10" y1="-10" x2="-10" y2="10" stroke="#C9A84C" stroke-width="1.2"/>
+          </g>
+          <!-- Symbol 2: sky eye / circle with dot -->
+          <g class="arc-s2" transform="translate(76,64)">
+            <circle r="13" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+            <circle r="3.5" fill="#C9A84C"/>
+          </g>
+          <!-- Symbol 3: shriek / cross with rays -->
+          <g class="arc-s3" transform="translate(124,44)">
+            <line x1="0" y1="-14" x2="0" y2="14" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#C9A84C" stroke-width="1.2"/>
+            <line x1="-8" y1="-12" x2="8" y2="12" stroke="#C9A84C" stroke-width="0.8"/>
+            <line x1="8" y1="-12" x2="-8" y2="12" stroke="#C9A84C" stroke-width="0.8"/>
+          </g>
+          <!-- Symbol 4: pitiful story / diamond grid -->
+          <g class="arc-s4" transform="translate(140,36)">
+            <rect x="-10" y="-10" width="20" height="20" fill="none" stroke="#C9A84C" stroke-width="1.2" transform="rotate(45)"/>
+            <line x1="-10" y1="0" x2="10" y2="0" stroke="#C9A84C" stroke-width="0.8" transform="rotate(45)"/>
+            <line x1="0" y1="-10" x2="0" y2="10" stroke="#C9A84C" stroke-width="0.8" transform="rotate(45)"/>
+          </g>
+          <!-- Symbol 5: kind soul / mountain arcs -->
+          <g class="arc-s5" transform="translate(182,44)">
+            <path d="M-13,8 L-6,-6 L0,8" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M-2,8 L6,-6 L13,8" fill="none" stroke="#C9A84C" stroke-width="1.2" stroke-linejoin="round"/>
+          </g>
+          <!-- Symbol 6: watcher / eye with line -->
+          <g class="arc-s6" transform="translate(216,64)">
+            <ellipse rx="13" ry="7" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+            <circle r="3" fill="#C9A84C"/>
+          </g>
+          <!-- Symbol 7: bitter root / offset diamond -->
+          <g class="arc-s7" transform="translate(240,96)">
+            <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#C9A84C" stroke-width="1.2" transform="rotate(45)"/>
+            <line x1="-13" y1="0" x2="13" y2="0" stroke="#C9A84C" stroke-width="0.8"/>
+          </g>
+          <!-- Symbol 8: horizon / arc with line -->
+          <g class="arc-s8" transform="translate(248,132)">
+            <line x1="-13" y1="0" x2="13" y2="0" stroke="#C9A84C" stroke-width="1.2"/>
+            <path d="M-10,-2 Q0,-12 10,-2" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+          </g>
+          <!-- PROCESSING label -->
+          <text x="140" y="152" text-anchor="middle"
+                font-family="'IBM Plex Mono', monospace"
+                font-size="10" letter-spacing="3"
+                fill="rgba(201,168,76,0.55)">PROCESSING</text>
+        </svg>
+      </div>
+      <figcaption>The oracle weighs. This takes time. The time is designed.</figcaption>
+    </figure>
+  </div>
+  <figcaption style="margin-top: -1rem; margin-bottom: 1.5rem;">The audio-reactive ring transformed microphone state visibility from textual instruction into embodied feedback.</figcaption>
+
+  <div class="sub-head">Processing</div>
+
+  <p>The oracle pauses between turns. This latency is irreducible. The system is transcribing speech, generating language, synthesizing voice, evaluating acoustic features, and preparing downstream outputs. The challenge became interpretive rather than technical.</p>
+
+  <div class="pullquote">
+    <p>"One participant interpreted the delay as system failure. Another interpreted it as the oracle thinking."</p>
+  </div>
+
+  <p>The PROCESSING state reframes waiting as thought. The arc spinner, the PROCESSING label, and the approach card work together to prime the deliberate interpretation — while ensuring the system never waits longer than necessary.</p>
+
+  <div class="sub-head">Possession</div>
+
+  <p>The visitor gradually becomes the oracle. Each conversational turn increases the opacity of the transformed portrait. The progression functions simultaneously as emotional escalation, progress indicator, narrative accumulation, and identity collapse. No loading bars or numbered steps appear. Only the gradual convergence of the visitor and the oracle.</p>
+
+  <div class="possession-strip">
+    <div class="possession-frame">
+      <img src="portfolio_assets/round4_possession_0.png" alt="Possession 0% — oracle only" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;">
+      <div class="possession-pct">0%</div>
+      <div class="possession-turn">Turn 1 · Oracle only</div>
+    </div>
+    <div class="possession-frame">
+      <img src="portfolio_assets/round4_possession_25.png" alt="Possession 25% — portrait appears" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;">
+      <div class="possession-pct">25%</div>
+      <div class="possession-turn">Turn 2 · Portrait appears</div>
+    </div>
+    <div class="possession-frame">
+      <img src="portfolio_assets/round4_possession_50.png" alt="Possession 50% — deepening" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;">
+      <div class="possession-pct">50%</div>
+      <div class="possession-turn">Turn 3 · Deepening</div>
+    </div>
+    <div class="possession-frame">
+      <img src="portfolio_assets/round4_possession_100.png" alt="Possession 100% — full possession" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;">
+      <div class="possession-pct">100%</div>
+      <div class="possession-turn">Turn 4 · Full possession</div>
+    </div>
+  </div>
+  <figcaption style="margin-bottom: 1.5rem;">The possession arc across four conversational turns. Progress is visible as accumulating presence rather than counted steps.</figcaption>
+
+  <div class="sub-head">Receipt</div>
+
+  <p>The interaction ends with a printed receipt. The receipt functions simultaneously as memento, transparency artifact, AI disclosure, emotional summary, and session archive. Visitors who struggled during the interaction consistently engaged deeply with the receipt afterward. The installation often became legible only after it ended.</p>
+
+  <figure>
+    <img src="portfolio_assets/round4_receipt.png" alt="RECEIPT — visitor portrait · oracle perception · system measurements · QR code" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+    <figcaption>The receipt: what the system heard, what it decided, what it drew. A transparency document designed as a memento.</figcaption>
+  </figure>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 03 — THE SYSTEM -->
+<div class="page">
+<section id="system">
+  <div class="section-label">03</div>
+  <h2 class="section-title">The System</h2>
+
+  <p>Oracle runs primarily through local inference. Everything except image generation operates on-device: speech recognition, language generation, voice synthesis, emotional classification, and state orchestration. The installation was intentionally designed as a chain of coordinated interpretive systems — not a single AI model.</p>
+
+  <div class="sub-head">The Agentic Structure</div>
+
+  <p>Oracle behaves as a multi-stage interpretive loop. The system listens, extracts, classifies, generates, transforms, inscribes, and archives across multiple coordinated modalities. The four-turn interaction functions as a staged agentic structure:</p>
+
+  <table class="agentic-table">
+    <thead>
+      <tr><th>Phase</th><th>System Action</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Plan</td>
+        <td>Select contextual provocation weighted by collective session history — amplifying what has been least heard.</td>
+      </tr>
+      <tr>
+        <td>Generate</td>
+        <td>Produce oracle speech and JSON emotional metadata from visitor's transcribed language and named object.</td>
+      </tr>
+      <tr>
+        <td>Evaluate</td>
+        <td>Analyse acoustic features and silence patterns via ONNX regression model trained on RAVDESS dataset.</td>
+      </tr>
+      <tr>
+        <td>Iterate</td>
+        <td>Advance ritual state or — at Turn 4 — trigger inscription and receipt output.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The installation treats AI orchestration not as invisible infrastructure but as experiential dramaturgy.</p>
+
+  <div class="sub-head">Translation Pipeline</div>
+
+  <div class="pipeline">
+    <span class="pl-group">Voice</span>
+    <span class="pl-node">Vosk TDNN</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">Gemma 3 4B / Ollama</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">KittenTTS ONNX</span>
+    <br>
+    <span class="pl-group">Face</span>
+    <span class="pl-node">OpenCV Haar</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">Replicate FLUX img2img</span>
+    <br>
+    <span class="pl-group">Emotion</span>
+    <span class="pl-node">Acoustic features</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">RAVDESS MLP ONNX</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">Hobo Lexicon</span>
+    <span class="pl-arrow">→</span>
+    <span class="pl-node">CNC plotter</span>
+  </div>
+
+  <p>Every component except image generation runs on-device. The prompt architecture governing Gemma 3 4B is itself an interaction design decision — each constraint on the model's permitted speech is a design choice about what the oracle is allowed to be. The RAVDESS emotion model (150 epochs, RMSE ~0.20) was trained specifically for this installation; no pre-trained emotion classifier was adopted without modification. Replicate FLUX is the single external API call — face preservation leads the prompt because the transformation is only meaningful if the visitor can recognise themselves in it.</p>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 03.5 — PROTOTYPE DEVELOPMENT -->
+<div class="page alt">
+<section id="prototype">
+  <div class="section-label">03.5</div>
+  <h2 class="section-title">Prototype Development</h2>
+
+  <p>Oracle was developed iteratively in TouchDesigner 2025 across three months of active build. The prototype was never a wireframe or a mockup — it was a live system tested against real visitors from Round 1. Every technical decision produced visible consequences in the interaction.</p>
+
+  <div class="proto-grid">
+    <figure>
+      <div class="proto-tag">TouchDesigner</div>
+      <img src="portfolio_assets/operator_ui.jpg" alt="Oracle operator network — state machine, visual compositing, and output routing visible in node graph" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>The TouchDesigner operator network. The 9-state machine is implemented as a CHOP-driven state executor; each state owns its visual and audio layers.</figcaption>
+    </figure>
+    <figure>
+      <div class="proto-tag">Early UI</div>
+      <img src="portfolio_assets/early_ui_screenshot.png" alt="Round 1 build — blue palette, placeholder oracle figure, no subtitle system" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Round 1 build. Blue synthetic palette, no subtitle system, no arc spinner. The visual identity redesign followed immediately after first testing.</figcaption>
+    </figure>
+    <figure>
+      <div class="proto-tag">Plotter</div>
+      <img src="portfolio_assets/plotter_setup_plain.png"
+           alt="CNC plotter hardware — pen carriage and arm assembly"
+           loading="lazy"
+           style="width:100%;display:block;object-fit:cover;">
+      <figcaption>The plotter. Pen assembly, carriage, and arm required physical
+      prototyping across multiple sessions to achieve consistent mark output.</figcaption>
+    </figure>
+    <div class="grid-2" style="gap:1rem;margin:1.5rem 0;">
+      <figure style="margin:0;">
+        <img src="portfolio_assets/debug_overlay.png"
+             alt="TouchDesigner Textport — STT transcription, state transitions, LLM response timing logged per turn"
+             loading="lazy"
+             style="width:100%;display:block;object-fit:cover;">
+        <figcaption>Textport output. STT transcription, state transitions, LLM timing,
+        and emotion classification values logged per turn during a live session.</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="portfolio_assets/debug_overlay_TD_viewport.png"
+             alt="TouchDesigner operator network viewport during active session — state machine and visual compositing layers visible"
+             loading="lazy"
+             style="width:100%;display:block;object-fit:cover;">
+        <figcaption>TouchDesigner viewport during a live session. State machine,
+        visual compositing, and audio processing layers active simultaneously.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <p>The system was designed to fail gracefully. Local AI pipelines carry irreducible latency — ~2.5 seconds per turn at minimum. Rather than hiding this, the prototype made waiting visible through the arc spinner and PROCESSING state. The gap became part of the interaction rather than an interruption of it.</p>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 04 — INSCRIPTION -->
+<div class="page">
+<section id="inscription">
+  <div class="section-label">04</div>
+  <h2 class="section-title">Inscription</h2>
+
+  <p>The oracle's symbolic language is grounded in the historical Hobo sign system — a pre-digital symbolic communication network used by itinerant workers across early twentieth-century America. Each mark corresponds to one emotional category. The ONNX model transforms acoustic features extracted from the visitor's voice into geometric parameters controlling the final symbol. Two visitors receiving the same symbolic category will still receive materially different marks. The machine never reproduces a symbol identically.</p>
+
+  <figure>
+    <img src="portfolio_assets/oracle_hobo_lexicon.svg" alt="Oracle Hobo Lexicon — eight marks, eight emotional categories" loading="lazy" style="width:100%;display:block;">
+    <figcaption>The Hobo Lexicon — eight marks, eight emotional categories, each generated as SVG from parameters output by the emotion model.</figcaption>
+  </figure>
+
+  <div class="symbol-grid">
+    <div class="symbol-cell"><div class="symbol-name">The Thorns</div><div class="symbol-emotion">Anger</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Sky Eye</div><div class="symbol-emotion">Calm</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Shriek</div><div class="symbol-emotion">Surprise</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Pitiful Story</div><div class="symbol-emotion">Sadness</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Kind Soul</div><div class="symbol-emotion">Happy</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Watcher</div><div class="symbol-emotion">Fear</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Bitter Root</div><div class="symbol-emotion">Disgust</div></div>
+    <div class="symbol-cell"><div class="symbol-name">The Horizon</div><div class="symbol-emotion">Neutral</div></div>
+  </div>
+
+  <div class="sub-head">The Collective Cloth</div>
+
+  <p>The cloth accumulates every visitor's inscription over the course of the installation's run. No individual controls the final composition. The garment becomes collective memory object, emotional archive, accumulated machine interpretation, and social trace. The installation no longer belongs to a single participant once the mark is inscribed.</p>
+
+  <div class="grid-2">
+    <figure>
+      <img src="portfolio_assets/plotter_drawing.jpg" alt="CNC plotter test output — the arm in motion" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Plotter output. Variability in the arm means no two marks are identical even for the same emotion.</figcaption>
+    </figure>
+    <figure>
+      <img src="portfolio_assets/oracle_collective_cloth.jpg" alt="Wide photograph of accumulated marks across multiple sessions" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>The cloth as collective memory object — every mark the residue of a specific encounter.</figcaption>
+    </figure>
+  </div>
+
+  <div class="sub-head">The Receipt</div>
+
+  <p>The receipt became unexpectedly important during testing. Participants repeatedly held onto it, reread it, photographed it, and asked questions about it afterward. The receipt functions as a delayed interpretive surface. The installation often becomes understandable only after the interaction has already concluded.</p>
+
+  <p>The receipt is simultaneously a memento, a transparency document, and an AI disclosure
+  artifact. It tells the visitor exactly what the machine perceived — whether that perception
+  is accurate is a different question. One the machine cannot answer.</p>
+
+  <figure>
+    <img src="portfolio_assets/oracle_receipt_macro.jpg"
+         alt="Close-up thermal receipt — transformed portrait, acoustic measurements, QR code"
+         loading="lazy"
+         style="width:100%;display:block;object-fit:cover;">
+    <figcaption>The printed thermal receipt. Transformed portrait, mark name, acoustic
+    measurements, thematic keywords, and QR code linking to the session archive.</figcaption>
+  </figure>
+
+  <div class="sub-head">The Web Archive <a href="https://berlogabob.github.io/OracleGallery/" target="_blank" rel="noopener" style="font-size:0.75em;font-weight:400;letter-spacing:0.02em;color:var(--gold-dim);text-decoration:none;border-bottom:1px solid rgba(201,168,76,0.35);padding-bottom:1px;margin-left:0.6em;">berlogabob.github.io/OracleGallery ↗</a></div>
+
+  <p>The receipt is the beginning of post-encounter reflection, not its conclusion. Every
+  printed receipt carries a QR code linking to a session-specific page in the project's
+  public web archive — a Flutter web application built by Andrey Dyakov. The page renders
+  the visitor's assigned mark, displays the oracle's full statement from Turn 4, shows the
+  acoustic measurements the system recorded, and lists the thematic keywords extracted
+  during the session. What was heard under pressure during the encounter becomes legible
+  in reflection afterward.</p>
+
+  <p>The web archive closes the interaction loop identified as a critical risk in Phase 1
+  research: the abrupt closure at Step 8 of the visitor journey, where participants walked
+  away with no interpretive support and no persistent trace of what had occurred. The
+  receipt initiates reflection; the web archive sustains it. The pipeline from TouchDesigner
+  to the archive runs automatically — session data reaches Firebase Firestore and Storage
+  within approximately ten seconds of a completed arc. The visitor can scan their receipt
+  before leaving the space and find their session already live.</p>
+
+  <figure>
+    <img src="portfolio_assets/web_receipt.png"
+         alt="Oracle web archive — digital receipt page showing transformed portrait, the oracle's mark, oracle text, acoustic measurements, and themes"
+         loading="lazy"
+         style="width:100%;display:block;border:0.5px solid rgba(201,168,76,0.2);">
+    <figcaption>The digital receipt page (oracle.iade.pt). Each session generates a permanent
+    page showing the visitor's FLUX-transformed portrait, their assigned mark, the oracle's
+    Turn 4 statement, the system's acoustic measurements, and the thematic keywords extracted
+    from their speech. QR code links back to this page for sharing.</figcaption>
+  </figure>
+
+  <div class="sub-head">The Live Cloth</div>
+
+  <p>The web archive extends beyond individual sessions into a collective view. The Cloth
+  page renders every published oracle mark as a live grid — a digital representation of
+  the physical cloth accumulating in the installation space. Each symbol in the grid
+  corresponds to a real session, positioned in the order it was inscribed. As of May 2026,
+  165 marks are visible. The digital cloth and the physical cloth grow in parallel,
+  session by session.</p>
+
+  <figure>
+    <img src="portfolio_assets/web_live_cloth.png"
+         alt="The Cloth page — a grid of 165 oracle marks, each representing a real visitor session, in the same Hobo-derived symbolic language as the physical cloth"
+         loading="lazy"
+         style="width:100%;display:block;border:0.5px solid rgba(201,168,76,0.2);">
+    <figcaption>The Cloth page. 165 published oracle marks rendered as a live grid — a
+    digital mirror of the physical cloth accumulating in the installation. Each mark is
+    searchable by session ID. Visitors who scan the QR on their receipt land on The Cloth
+    page with their session pre-queried, their mark highlighted among all others.</figcaption>
+  </figure>
+
+  <div class="sub-head">Website Design</div>
+
+  <p>The OracleGallery website was designed across three pages: Home
+  (session lookup entry point), The Cloth (collective mark archive), and a session-specific
+  receipt page reached via the QR code on the printed receipt. The wireframes defined the
+  interaction logic, visual hierarchy, and responsive behaviour before development began.
+  The visual system mirrors
+  the installation's two registers — void black for the cloth viewer and mark display,
+  cream for session data and reading panels. The typeface and colour palette are consistent
+  with the installation's design system throughout.</p>
+
+  <div class="proto-grid" style="grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0;">
+    <figure style="margin:0;">
+      <img src="portfolio_assets/wireframe_home.png"
+           alt="OracleGallery home page wireframe — hero with oracle portrait, eight marks rotating, session lookup"
+           loading="lazy"
+           style="width:100%;display:block;border:0.5px solid rgba(201,168,76,0.2);">
+      <figcaption>Home page wireframe. Full-bleed void hero with oracle portrait. Eight
+      marks rotate beneath the title. Session lookup field anchored below — the primary
+      entry point for visitors arriving without a receipt.</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="portfolio_assets/wireframe_cloth.png"
+           alt="OracleGallery cloth page wireframe — session lookup at top, full-width live cloth viewer below, reading panel on match"
+           loading="lazy"
+           style="width:100%;display:block;border:0.5px solid rgba(201,168,76,0.2);">
+      <figcaption>The Cloth page wireframe. Session lookup component at top — QR visitors
+      land here with their session ID pre-filled. Full-width cloth canvas below: real
+      Firebase sessions respond to lookup and highlight on match, while a pre-generated
+      SVG background pool provides visual texture between sessions.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="portfolio_assets/wireframe_mobile.png"
+         alt="OracleGallery mobile rendering — cloth page on phone, single column, session lookup above viewer, reading panel stacked below"
+         loading="lazy"
+         style="width:100%;display:block;max-width:600px;margin:0 auto;border:0.5px solid rgba(201,168,76,0.2);">
+    <figcaption>Mobile rendering of The Cloth page. The QR code on the printed receipt
+    is scanned in the gallery — the visitor uses their phone. The page is mobile-first:
+    session lookup stays above the cloth viewer, the reading panel stacks below rather
+    than overlaying. No hamburger menu — four nav links remain visible at mobile width.
+    The cloth viewer is pinch-zoomable with vertical scroll.</figcaption>
+  </figure>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 05 — DESIGNING THE ORACLE -->
+<div class="page alt">
+<section id="designing">
+  <div class="section-label">05</div>
+  <h2 class="section-title">Designing the Oracle</h2>
+
+  <p>Oracle evolved through four rounds of usability testing. The process did not merely refine the interface. It changed the conceptual center of the installation.</p>
+
+  <div class="sub-head">Two Visitor Orientations</div>
+
+  <p>Rather than demographic personas, testing revealed two recurring orientations toward ambiguity.</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="sub-head" style="margin-top:0;">The Open Visitor</div>
+      <p style="font-size:16px; color:var(--ink-mid);">Enters without requiring full procedural clarity. Tolerates ambiguity. Interprets delays as intentional. Engages symbolically. Projects meaning into the system. One participant described the oracle as "prying into her psyche" — and meant it as a compliment. Across all rounds of testing, open visitors were consistently the most engaged participants, often reading symbolic meaning into system delays and treating the receipt as a personal interpretive object.</p>
+    </div>
+    <div>
+      <div class="sub-head" style="margin-top:0;">The Framework Visitor</div>
+      <p style="font-size:16px; color:var(--ink-mid);">Approaches with expectations shaped by existing AI systems. Expects immediate responsiveness. Seeks navigable affordances. Interprets ambiguity as error. Struggles with ritual pacing. Several participants described the flow as "compromised" or expected more immediate responsiveness. One participant walked away before completing the arc. The distinction was not technological literacy — it was interpretive tolerance.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <figure>
+      <img src="portfolio_assets/hana_testing.jpg" alt="Round 3 usability testing — open visitor" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Round 3 usability testing. Open visitors consistently found meaning in the oracle's symbolic output, often interpreting it as directed attention.</figcaption>
+    </figure>
+    <figure>
+      <img src="portfolio_assets/fernando_testing.jpg" alt="Round 3 usability testing — framework visitor" loading="lazy" style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Round 3 usability testing. Framework visitors interpreted identical system behaviour through different mental models — the same 2.5-second delay read as either thoughtfulness or failure.</figcaption>
+    </figure>
+  </div>
+
+  <div class="sub-head">What Testing Changed</div>
+
+  <table class="testing-table">
+    <thead>
+      <tr><th>Issue observed</th><th>Design response</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Visitors didn't know when to speak</td>
+        <td>Audio-reactive listening ring — the system admits it is listening through embodied feedback rather than text instruction.</td>
+      </tr>
+      <tr>
+        <td>Visitors overwhelmed during entry</td>
+        <td>Multi-beat awakening structure — body positioning separated from premise orientation separated from opening provocation.</td>
+      </tr>
+      <tr>
+        <td>Delays interpreted as failure</td>
+        <td>PROCESSING state with arc spinner — waiting reframed as deliberation. The 2.5s gap is irreducible; the interpretation is designed.</td>
+      </tr>
+      <tr>
+        <td>Face transformation unrecognisable</td>
+        <td>FLUX prompt rewritten with face preservation as primary constraint — the transformation is only meaningful if the visitor recognises themselves in it.</td>
+      </tr>
+      <tr>
+        <td>Open-ended prompts stalled visitors</td>
+        <td>Structured three-part conversational arc — name something you carry, the oracle interprets its emotional residue, what would you leave for others.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 06 — ITERATION -->
+<div class="page">
+<section id="iteration">
+  <div class="section-label">06</div>
+  <h2 class="section-title">Iteration</h2>
+
+  <p>The installation evolved through repeated cycles of observation and redesign. The most significant changes were conceptual rather than aesthetic. Three are documented here in detail.</p>
+
+  <div class="sub-head">DI-03 — The System Admits It Is Listening</div>
+
+  <p>The listening ring originally pulsed at a fixed rate. Visitors could not determine whether the microphone was active. Connected to live RMS analysis, the ring now swells directly with the visitor's voice. The element shifted from decorative animation into interaction feedback.</p>
+
+  <figure style="margin:2rem 0;">
+<svg width="100%" viewBox="0 0 680 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>DI-03 listening ring before and after</title>
+<desc>Left panel: Round 3 ring pulses at a fixed mechanical rate regardless of whether the visitor is speaking. Right panel: Round 4 ring radius is driven by live voice RMS — it swells when the visitor speaks and collapses when silent.</desc>
+<defs>
+<style>
+@keyframes oracle-pulse-fixed { 0%,100%{r:56} 50%{r:63} }
+@keyframes oracle-pulse-rms { 0%,100%{r:52} 15%{r:72} 40%{r:46} 65%{r:76} 85%{r:50} }
+@media (prefers-reduced-motion: no-preference) {
+  .ring-fixed { animation: oracle-pulse-fixed 1.4s ease-in-out infinite; }
+  .ring-rms   { animation: oracle-pulse-rms   1.1s ease-in-out infinite; }
+}
+</style>
+</defs>
+<rect x="40" y="30" width="272" height="230" rx="6" fill="rgba(10,10,10,0.85)"/>
+<rect x="368" y="30" width="272" height="230" rx="6" fill="rgba(10,10,10,0.85)"/>
+<text font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="2" fill="rgba(201,168,76,0.5)" x="176" y="22" text-anchor="middle">ROUND 3 — BEFORE</text>
+<text font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="2" fill="rgba(201,168,76,0.5)" x="504" y="22" text-anchor="middle">ROUND 4 — AFTER</text>
+<circle class="ring-fixed" cx="176" cy="148" r="56" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+<circle cx="176" cy="148" r="32" fill="none" stroke="rgba(201,168,76,0.55)" stroke-width="1"/>
+<circle cx="176" cy="148" r="6" fill="rgba(201,168,76,0.45)"/>
+<circle class="ring-rms" cx="504" cy="148" r="56" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="2"/>
+<circle cx="504" cy="135" r="36" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="0.8"/>
+<circle cx="504" cy="155" r="26" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.8"/>
+<circle cx="504" cy="148" r="6" fill="rgba(201,168,76,0.65)"/>
+<text font-family="'IBM Plex Mono',monospace" font-size="11" fill="rgba(247,244,239,0.45)" x="176" y="218" text-anchor="middle">fixed 1.4 s interval</text>
+<text font-family="'IBM Plex Mono',monospace" font-size="11" fill="rgba(247,244,239,0.45)" x="176" y="234" text-anchor="middle">active whether or not mic is open</text>
+<text font-family="'IBM Plex Mono',monospace" font-size="11" fill="rgba(247,244,239,0.45)" x="504" y="218" text-anchor="middle">radius = live voice RMS</text>
+<text font-family="'IBM Plex Mono',monospace" font-size="11" fill="rgba(247,244,239,0.45)" x="504" y="234" text-anchor="middle">absent when silent · swells when speaking</text>
+<line x1="314" y1="30" x2="314" y2="260" stroke="rgba(201,168,76,0.15)" stroke-width="0.5"/>
+</svg>
+<figcaption>DI-03 — The listening ring before and after the audio-reactive redesign. The original ring pulsed at a fixed mechanical rate, signalling nothing about the visitor's actual voice input. The redesigned ring is driven by live RMS amplitude — it swells when the visitor speaks and collapses when they are silent, making the system's listening state visible in real time. Nielsen heuristic #1: visibility of system status.</figcaption>
+</figure>
+
+  <div class="sub-head">DI-08 — Face Transformation</div>
+
+  <p>The original possession effect relied on direct face superimposition. The result
+  felt technically fragile and emotionally distant — faces sat offset against the oracle
+  figure and the composite registered as a glitch rather than a transformation. The FLUX
+  image transformation pipeline resolved this by preserving facial identity while shifting
+  aesthetic register. The same person appears — rendered in gold, draped in the oracle's
+  visual language — but recognisably themselves. The transformation only becomes meaningful
+  when the visitor can still find themselves inside it. Testing confirmed this immediately:
+  participants who had been uncertain during the encounter became still and attentive the
+  moment the transformed portrait appeared.</p>
+
+  <div class="grid-2" style="margin-bottom:1.5rem;">
+    <figure style="margin:0;">
+      <img src="portfolio_assets/before_face_superimposition.png"
+           alt="Before — direct face superimposition, face offset and misaligned"
+           loading="lazy"
+           style="width:100%;display:block;object-fit:cover;">
+      <figcaption>Before — direct face superimposition. Offset, unconvincing,
+      emotionally distant.</figcaption>
+    </figure>
+    <figure style="margin:0;">
+      <img src="portfolio_assets/carlos_recognizes_himself.jpg"
+           alt="After — participant looking at his FLUX-transformed portrait on the oracle screen, recognising himself"
+           loading="lazy"
+           style="width:100%;display:block;object-fit:cover;">
+      <figcaption>After — FLUX img2img transformation. Facial structure preserved
+      in the oracle's aesthetic register. The moment of recognition.</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="portfolio_assets/carlos_pointing_receipt.jpg"
+         alt="Participant pointing at his transformed portrait on the oracle screen while holding his printed receipt"
+         loading="lazy"
+         style="width:100%;display:block;object-fit:cover;max-height:600px;object-position:top;">
+    <figcaption>The transformed portrait on screen alongside the printed receipt.
+    The same face appears twice — once as oracle perception on the screen, once as
+    data on the paper. The transformation is only meaningful when the visitor can
+    still recognise themselves inside it.</figcaption>
+  </figure>
+
+  <div class="sub-head">DI-12 — Named Object Injection</div>
+
+  <p>The installation originally interpreted spoken objects linguistically but not visually. A visitor could describe carrying a compass while receiving an image containing no compass. The object extraction pipeline was extended into the FLUX prompt. The same symbolic object now propagates across speech, image, interpretation, and receipt — creating continuity between modalities.</p>
+
+  <figure>
+    <img src="portfolio_assets/oracle_compass_portrait.jpg"
+         alt="FLUX-transformed portrait with named object visible — the visitor's spoken object injected into the image prompt"
+         loading="lazy"
+         style="width:100%;display:block;max-width:480px;margin:0 auto;">
+    <figcaption>Named object injection — the visitor's spoken object propagates from
+    speech through image generation. What the oracle interprets verbally, it renders
+    visually. The object becomes part of the portrait.</figcaption>
+  </figure>
+
+</section>
+</div>
+
+
+<div class="divider"></div>
+
+<!-- SECTION 08 — REFLECTION -->
+<div class="page">
+<section id="reflection">
+  <div class="section-label">08</div>
+  <h2 class="section-title">Reflection</h2>
+
+  <p>Oracle revealed something that no amount of prompt engineering could fully anticipate: participants were consistently less concerned with whether the system was objectively accurate than whether its interpretation felt attentive, coherent, or emotionally plausible.</p>
+
+  <p>The installation therefore became less about emotional detection and more about the human tendency to search for recognition inside opaque systems. Visitors projected meaning onto acoustic classifications they couldn't verify. They held their receipts and read them as mirrors. They wanted to be seen — and the machine's inability to fully see them did not seem to diminish that wanting.</p>
+
+  <div class="pullquote">
+    <p>"The visitor authors the question. The oracle authors the interpretation. The cloth holds both."</p>
+  </div>
+
+  <p>This is not a failure of the system. It is a property of the encounter. Oracle does not resolve the question of whether machines can understand people. It stages the experience of being read by something that cannot explain itself — and discovers that this experience is more than enough to hold a person in place, speaking into a microphone, waiting for a mark to be drawn.</p>
+
+</section>
+</div>
+
+<!-- PRINT-ONLY ASSIGNMENT COVERAGE -->
+<div class="page print-only">
+<section>
+  <div class="section-label" style="margin-bottom:2rem;">Assignment Coverage</div>
+  <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;">
+    <thead>
+      <tr style="border-bottom:1px solid rgba(201,168,76,0.3);">
+        <th style="text-align:left;padding:0.5rem 0;color:#8a6f2e;letter-spacing:0.14em;">REQUIREMENT</th>
+        <th style="text-align:left;padding:0.5rem 0;color:#8a6f2e;letter-spacing:0.14em;">WHERE ADDRESSED</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Visual identity / UX concept</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Visual Identity section + hero</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Phase 1 UX research</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Research Foundations — Journey, Orientations, Conclusions</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Persona diagram</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Research Foundations — Visitor Orientations table</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Journey map</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Research Foundations — Visitor Journey arc + image</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Information architecture / user flow</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">The Encounter — state machine + spatial encounter diagram</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">UI design</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">The Encounter — all nine states with UI screenshots and rationale</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Prototype documentation</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Prototype Development section</td></tr>
+      <tr><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Usability testing synthesis</td><td style="padding:0.4rem 0;border-bottom:0.5px solid rgba(26,26,26,0.07);">Designing the Oracle — What Testing Changed table</td></tr>
+      <tr><td style="padding:0.4rem 0;">Design iteration based on findings</td><td style="padding:0.4rem 0;">Iteration section — DI-03, DI-08, DI-12 with before/after</td></tr>
+    </tbody>
+  </table>
+</section>
+</div>
+
+<!-- CLOSING — stays dark -->
+<div class="closing-band">
+  <div class="page">
+    <div class="closing">
+      <div class="closing-line"><em>This fragment remains.</em></div>
+      <div class="closing-rule"></div>
+      <div class="closing-meta">
+        Oracle · The Oracle That Wears Us<br>
+        IADE M-CCIA · Lisboa, 2026<br>
+        To be presented: IADE Fashion Show, 5 June 2026
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Scroll reveal — IntersectionObserver, no library
+(function() {
+  var targets = document.querySelectorAll(
+    'h2.section-title, figure, .img-slot, .pullquote, ' +
+    '.possession-strip, .receipt-wrap, .team-domain, ' +
+    '.journey-arc, .visitor-tension, .symbol-grid, ' +
+    '.ds-register-grid, .ds-palette, .ds-type-specimen, .ds-motion-grid, ' +
+    '.research-conclusion, .state-flow, .pipeline, .reinterp, .design-q, ' +
+    '.agentic-table, .testing-table, .gallery-device'
+  );
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function(el) { el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach(function(el) {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
